@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рацион на неделю для двоих — рецепты и список покупок</title><meta name="claude:search" content="Недельный план питания на двоих с готовкой раз в два дня в мультиварке-скороварке. По вкладкам дней: что есть на завтрак, обед, перекус и ужин, и пошаговые рецепты с рисованными схемами этапов и галочками. Есть список покупок с отметками и инструкция к мультиварке. Похоже на меню-планер или кулинарную книгу на неделю."><style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#22262a;--muted:#6b7177;--acc:#2f7d5b;--acc2:#e8f3ee;--line:#e3e0d8;--warn:#fff4e5}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+header{background:var(--acc);color:#fff;padding:16px}
+header h1{margin:0;font-size:1.35rem}header p{margin:4px 0 0;opacity:.9;font-size:.92rem}
+.tabbar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;gap:4px;padding:8px;scrollbar-width:none}
+.tabbar::-webkit-scrollbar{display:none}
+.tb{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:20px;padding:8px 14px;font-weight:600;font-size:.92rem;cursor:pointer}
+.tb.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:900px;margin:0 auto;padding:12px}
+h1{font-size:1.4rem;margin:8px 0 12px}
+h2{font-size:1.2rem;border-left:4px solid var(--acc);padding-left:10px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.note{background:var(--acc2);border-radius:10px;padding:12px 14px;margin:12px 0}
+.warn{background:var(--warn);border-radius:10px;padding:12px 14px;margin:12px 0}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:.92rem}th,td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}th{background:var(--acc2)}
+.scroll{overflow-x:auto}
+.tags span{display:inline-block;background:var(--acc2);color:var(--acc);border-radius:20px;padding:2px 10px;font-size:.8rem;margin:0 6px 6px 0;font-weight:600}
+.recipe h3{margin:0 0 6px;font-size:1.15rem}
+.meta{color:var(--muted);font-size:.9rem;margin:4px 0 10px}
+.rtitle{font-weight:700;color:var(--acc);margin:18px 0 6px}
+.ing{background:#faf8f3;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+ul.chk{list-style:none;padding:0;margin:6px 0 0}ul.chk li{padding:3px 0}
+label{cursor:pointer}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);vertical-align:-3px;margin-right:6px}
+.stage{display:flex;gap:12px;align-items:flex-start;border-top:1px dashed var(--line);padding:12px 0}
+.pic{flex:0 0 auto;background:#faf8f3;border-radius:12px;padding:6px;display:flex}
+.ic{display:block}
+.stxt{flex:1;min-width:0}
+.sh{display:block;font-size:1.02rem;margin-bottom:4px}
+.stxt ol{margin:4px 0;padding-left:20px}.stxt li{margin-bottom:6px}
+.tip{background:var(--warn);border-radius:8px;padding:8px 10px;margin:8px 0 0;font-size:.92rem}
+.stage.done .stxt{opacity:.5}
+details.recipe summary{list-style:none;cursor:pointer}
+details.recipe summary::-webkit-details-marker{display:none}
+.more{display:inline-block;color:var(--acc);font-weight:600;font-size:.9rem;margin-top:4px}
+details[open] .more{display:none}
+.eat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 14px}
+@media(max-width:600px){.eat{grid-template-columns:1fr}.pic svg{width:56px;height:56px}}
+.meal{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.mt{font-weight:700;color:var(--acc);margin-bottom:2px}
+.restday{display:flex;gap:14px;align-items:center}.restday svg{flex:0 0 64px}
+.box{display:inline-block;background:#2f7d5b;color:#fff;border-radius:6px;padding:0 7px;font-size:.8rem;font-weight:700}
+.shop label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line)}
+.shop label.done span{text-decoration:line-through;color:var(--muted)}
+.shop h3{margin:14px 0 4px;font-size:1rem;color:var(--acc)}
+.qty{color:var(--muted)}
+.evening li{margin-bottom:8px}
+details{margin:6px 0}summary{cursor:pointer;padding:4px 0}
+main .note button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:6px 12px;font-weight:600;cursor:pointer}
+button.rs{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:6px 12px;font-weight:600;cursor:pointer}
+.navnext{display:flex;justify-content:space-between;gap:8px;margin:20px 0}
+.navnext button{flex:1;border:1px solid var(--acc);background:#fff;color:var(--acc);border-radius:10px;padding:10px;font-weight:700;cursor:pointer}
+@media print{.tabbar,.navnext{display:none}.tab{display:block!important}body{background:#fff}.card{break-inside:avoid}}
+</style></head>
+<body>
+<header><h1>Рацион на неделю для двоих</h1><p>Готовка раз в 2 дня · 4 контейнера · утром ничего не готовим · Redmond FastChef · без весов</p></header>
+<nav class="tabbar"><button class="tb" data-t="how">Как пользоваться</button><button class="tb" data-t="d0">Вс 20 · подготовка</button><button class="tb" data-t="d1">Пн 21 · день 1</button><button class="tb" data-t="d2">Вт 22 · день 2</button><button class="tb" data-t="d3">Ср 23 · день 3</button><button class="tb" data-t="d4">Чт 24 · день 4</button><button class="tb" data-t="d5">Пт 25 · день 5</button><button class="tb" data-t="d6">Сб 26 · день 6</button><button class="tb" data-t="d7">Вс 27 · день 7</button><button class="tb" data-t="shop">Покупки</button></nav>
+<main><section class="tab" id="tab-how" hidden><h1>Как пользоваться</h1>
+<div class="note"><b>Как устроен рацион.</b> Завтрак дома (готовится с вечера — утром ничего не делаешь). Обед: в будни (пн–пт) ты — на работе, второй человек — дома; <b>в субботу и воскресенье обедаете дома оба</b>. Подготовка — сегодня, воскресенье 20 декабря, вечером после доставки. День 1 — понедельник 21.12, день 7 — воскресенье 27.12. Перекус после работы, ужин дома. Раз в два дня вечером готовишь одно блюдо на 6 порций: 4 — в твои 4 контейнера (ужины на двоих на 2 дня), 2 — в миску с крышкой (обеды второго дома на 2 дня). Открывай вкладку нужного дня: там всё по порядку.</div>
+<div class="warn">Раз обед на работе плотный (суп, второе, салат), ужин лучше полегче: один контейнер и салат, без хлеба. В сумме около 1600–1800 ккал в день — вес будет уходить.</div>
+<div class="scroll"><table>
+<tr><th>Вечер</th><th>Что готовим</th><th>Время</th></tr>
+<tr><td>Вс 20.12 (сегодня)</td><td>Курица с гречкой · овсянка · салат из свёклы</td><td>~1 ч</td></tr>
+<tr><td>День 1</td><td>Яйца и бутерброды на завтрак</td><td>15 мин</td></tr>
+<tr><td>День 2</td><td>Макароны по-флотски · овсянка</td><td>~45 мин</td></tr>
+<tr><td>День 3</td><td>Отдых · салат из моркови</td><td>10 мин</td></tr>
+<tr><td>День 4</td><td>Рагу · овсянка</td><td>~50 мин</td></tr>
+<tr><td>День 5</td><td>Творог · яйца · салат из свёклы</td><td>20 мин</td></tr>
+<tr><td>День 6</td><td>Ленивый плов · овсянка</td><td>~55 мин</td></tr>
+</table></div>
+<div>
+<h2>Как мерить без весов</h2>
+<div class="card">
+<ul>
+<li><b>Кружка</b> — обычная чайная кружка, примерно 250 мл. Одна и та же для круп и для воды.</li>
+<li><b>Ст. л.</b> — столовая ложка (которой едят суп), <b>ч. л.</b> — чайная ложка.</li>
+<li><b>Филе курицы</b> — одна половинка грудки (продолговатый кусок). В упаковке на 1 кг их обычно 4.</li>
+<li><b>Средняя картофелина / морковка / луковица</b> — размером с кулак ребёнка или с куриное яйцо и чуть больше.</li>
+<li><b>Порция гарнира</b> — сколько помещается в ладонь, сложенную лодочкой. <b>Порция мяса или рыбы</b> — размером с ладонь без пальцев.</li>
+<li><b>Соль:</b> в рецептах указано, сколько ложек на всю кастрюлю. Добавляй чуть меньше, в конце попробуй и досоли.</li>
+</ul>
+</div>
+</div>
+<div class="card" id="fastchef" style="border:2px solid var(--acc)">
+<h3 style="margin-top:0">Твоя мультиварка: Redmond FastChef (мультиварка-скороварка)</h3>
+<p>Главное отличие от обычной мультиварки: она умеет готовить <b>под давлением</b>. Крышка закрывается герметично, внутри поднимается давление, и еда готовится в 2–3 раза быстрее. Но есть правила, которые нельзя нарушать. Прочитай этот блок один раз перед первой готовкой.</p>
+<div class="warn"><b>Названия кнопок у разных моделей FastChef чуть отличаются.</b> Ниже указаны обычные названия. Если на твоей панели написано по-другому, пришли фото панели с кнопками — я поправлю все рецепты под неё точно.</div>
+
+<details open><summary><b>Из чего она состоит</b></summary>
+<ul>
+<li><b>Чаша</b> — внутренняя кастрюля с антипригарным покрытием. Внутри есть отметки уровня и <b>MAX</b>. Выше MAX класть нельзя никогда, а для круп (гречка, рис) — не выше половины чаши: они пенятся.</li>
+<li><b>Крышка</b> снимается полностью. Чтобы закрыть: положи её сверху так, чтобы метки на крышке и корпусе совпали, и поверни до щелчка или до упора (обычно против часовой стрелки — по стрелке «закрыто» на крышке). Чтобы открыть — поверни в обратную сторону и подними.</li>
+<li><b>Уплотнительное кольцо</b> — резинка с внутренней стороны крышки. Без неё давление не наберётся. После мытья проверяй, что она плотно сидит в пазу по всему кругу.</li>
+<li><b>Клапан выпуска пара</b> — на крышке сверху. У него два положения:
+ <ul>
+ <li><b>«Закрыто» / «Герметично»</b> — для готовки <b>под давлением</b> (Рис/Крупы, Плов, Тушение, Суп, Варка).</li>
+ <li><b>«Открыто» / «Выпуск пара»</b> — для режимов <b>без давления</b> (Выпечка, Каша, Мультиповар) и чтобы стравить пар перед открытием.</li>
+ </ul></li>
+<li><b>Поплавок (индикатор давления)</b> — маленький штырёк рядом с клапаном. <b>Поднят — внутри давление, крышку не открывать!</b> Опустился — давления нет, можно открывать.</li>
+<li><b>Сборник конденсата</b> — маленькая пластиковая ёмкость сзади или сбоку. После готовки выливай из неё воду.</li>
+</ul></details>
+
+<details open><summary><b>Как готовить под давлением: всегда одинаково</b></summary>
+<ol>
+<li>Если блюдо начинается с <b>«Жарки»</b> — жарь <b>с открытой крышкой</b>. Потом нажми <b>«Отмена»</b>.</li>
+<li>Положи остальное и налей воду. <b>Жидкости должно быть не меньше 1 кружки</b>, иначе давление не наберётся, а еда пригорит.</li>
+<li>Протри от еды верхний край чаши, чтобы крышка села ровно.</li>
+<li>Закрой крышку и поверни до щелчка.</li>
+<li>Поставь клапан в положение <b>«Закрыто»</b>.</li>
+<li>Выбери режим (например, <b>«Тушение»</b>), кнопками <b>«+» и «−»</b> или «Время» выставь минуты из рецепта, нажми <b>«Старт»</b>.</li>
+<li><b>Не пугайся:</b> первые 10–20 минут таймер стоит на месте или на дисплее бегают чёрточки — мультиварка набирает давление. Обратный отсчёт начнётся, когда давление набрано: поплавок поднимется, клапан может немного шипеть.</li>
+<li>После сигнала мультиварка перейдёт на подогрев. Дальше <b>сброс давления</b> — способ указан в рецепте:
+ <ul>
+ <li><b>Естественный сброс:</b> просто подожди 10–15 минут, пока поплавок сам не опустится. Подходит для круп, плова, мяса: блюдо доходит и не разбрызгивается.</li>
+ <li><b>Быстрый сброс:</b> поверни клапан в «Открыто» <b>ложкой или в прихватке</b>, держа руку и лицо <b>сбоку, не над клапаном</b>. Вырвется сильная струя горячего пара — это нормально. Жди, пока пар перестанет идти и поплавок опустится.</li>
+ </ul></li>
+<li>Открывай крышку <b>только когда поплавок опустился</b>. Поворачивай и поднимай её <b>от себя</b>, чтобы остатки пара ушли не в лицо.</li>
+</ol></details>
+
+<details open><summary><b>Почему еда переваривается и как этого избежать</b></summary>
+<p>Готовка под давлением идёт в три этапа, и на всех трёх еда варится:</p>
+<ol>
+<li><b>Набор давления — 10–20 минут.</b> Таймер стоит, но внутри уже кипит. Чем больше еды и чем она холоднее (замороженные овощи, вода из-под крана), тем дольше.</li>
+<li><b>Время на таймере</b> — то, что ты выставил.</li>
+<li><b>Сброс давления.</b> Естественный — ещё 10–15 минут доваривания, быстрый — 1–2 минуты.</li>
+</ol>
+<p>Поэтому <b>в рецептах ниже на таймере стоят короткие времена — 3–5 минут</b>. Это не ошибка: остальное блюдо доготовится на наборе давления и сбросе. Если поставить «как в кастрюле», выйдет каша.</p>
+<ul>
+<li><b>Вода всегда горячая из чайника</b>, а не из-под крана: давление наберётся на 5–10 минут быстрее, и продукты меньше «томятся» до старта.</li>
+<li><b>Проверь свою модель один раз:</b> нажми «Старт» и посмотри на таймер. Если он <b>стоит или на дисплее бегают чёрточки</b> — отсчёт начнётся только после набора давления, ставь время как в рецепте. Если <b>отсчёт пошёл сразу</b> — значит, набор давления входит во время, тогда <b>прибавляй 10 минут</b> к времени из рецепта.</li>
+<li><b>Нежное (картошка, курица кусочками) — быстрый сброс</b>, сразу после сигнала. Бёдра для плова — подождать 5 минут, потом стравить.</li>
+<li>Если блюдо получилось недоваренным — это легко исправить: закрыть и добавить 2–3 минуты. Переваренное исправить нельзя. Поэтому лучше чуть меньше.</li>
+</ul>
+</details>
+
+<details><summary><b>Режимы, которые нам понадобятся</b></summary>
+<div class="scroll"><table>
+<tr><th>Режим</th><th>Давление</th><th>Клапан</th><th>Крышка</th><th>Для чего у нас</th></tr>
+<tr><td>Жарка</td><td>нет</td><td>—</td><td>открыта</td><td>обжарить курицу, лук, морковь</td></tr>
+<tr><td>Тушение</td><td>да</td><td>Закрыто</td><td>закрыта</td><td>рагу, курица для гречки, мясо для плова</td></tr>
+<tr><td>Подогрев</td><td>нет</td><td>Открыто</td><td>закрыта</td><td>довести плов после смешивания с рисом</td></tr>
+<tr><td>Выпечка</td><td>нет</td><td>Открыто</td><td>закрыта</td><td>творожная запеканка</td></tr>
+</table></div>
+<p class="qty">Гречку и рис мы варим в пакетиках в кастрюле, поэтому крупяные режимы не нужны. Если «Тушения» нет — подойдёт «Суп» или «Мультиповар» под давлением с теми же минутами.</p>
+</details>
+
+<details><summary><b>Безопасность: 5 правил</b></summary>
+<ol>
+<li>Никогда не открывай крышку силой, если она не поворачивается: значит, внутри ещё давление. Подожди или страви пар.</li>
+<li>Не закрывай клапан и не накрывай его полотенцем.</li>
+<li>Не наклоняйся над клапаном при быстром сбросе.</li>
+<li>Не наполняй чашу выше MAX, а с крупами — выше половины.</li>
+<li>После каждой готовки промывай клапан и проверяй, что под крышкой нет прилипших зёрен риса или гречки — они могут закупорить клапан.</li>
+</ol></details>
+</div>
+
+
+<div class="card" id="basics">
+<h3 style="margin-top:0">Перед первой готовкой: основы</h3>
+<details open><summary><b>Огонь на плите</b></summary>
+<ul>
+<li><b>Сильный огонь</b> — ручка на максимум (на электроплите 8–9 из 9, или «6» из 6). Для обжаривания мяса.</li>
+<li><b>Средний</b> — ручка на половину (5–6 из 9, или «4» из 6). Для обжаривания лука и моркови.</li>
+<li><b>Слабый</b> — чуть выше минимума (2–3 из 9, или «2» из 6). Для тушения под крышкой и для риса.</li>
+<li>Электроплита остывает медленно. Если нужно быстро убавить жар — сними посуду с конфорки на минуту.</li>
+</ul></details>
+<details><summary><b>Как резать</b></summary>
+<ul>
+<li><b>Лук полукольцами:</b> отрежь оба кончика, сними верхнюю коричневую шелуху. Разрежь луковицу вдоль пополам, положи плоской стороной на доску и режь поперёк тонкими полосками.</li>
+<li><b>Лук мелко:</b> сначала полукольца, потом собери их в кучку и ещё раз нарежь поперёк.</li>
+<li><b>Морковь:</b> почисти овощечисткой или ножом, отрежь хвостик и верхушку. Натирай на крупной тёрке (большие дырки), держа морковку наискосок: так стружка длиннее. Когда останется маленький кусочек — не дотирай до пальцев, лучше дорежь ножом.</li>
+<li><b>Картошка кубиками:</b> почисти, разрежь вдоль на пластины толщиной в палец, пластины — на брусочки, брусочки — на кубики.</li>
+<li><b>Курица кубиками:</b> филе положи на доску, разрежь вдоль на 2–3 полоски, а полоски — поперёк на кусочки. Если в мясе есть белые плёнки или жир — срежь их.</li>
+<li><b>Чеснок:</b> отломи зубчик, придави его плоской стороной ножа — шелуха снимется легко. Раздавить можно тем же способом, сильнее.</li>
+</ul></details>
+<details><summary><b>Сырая курица и рыба: безопасность</b></summary>
+<ul>
+<li>После сырого мяса и рыбы вымой руки, нож и доску горячей водой с моющим средством, прежде чем резать овощи или хлеб.</li>
+<li>Курица готова, когда внутри нет розового цвета и при разрезе выделяется прозрачный, а не розовый сок.</li>
+<li>Размораживай в холодильнике, а не на столе и не в горячей воде. Повторно не замораживай.</li>
+</ul></details>
+<details><summary><b>Мультиварка</b></summary><p>У тебя мультиварка-скороварка Redmond FastChef — всё про неё в отдельном блоке ниже.</p></details>
+</div>
+
+
+<div class="navnext"><span></span><button data-go="d0">Подготовка →</button></div></section><section class="tab" id="tab-d0" hidden><h1>Вечер перед днём 1</h1><div class="note">Это сегодня, воскресенье 20 декабря, вечер после доставки продуктов. Сегодня — первая готовка: курица с гречкой на 2 дня (ужины + обеды второго), плюс завтрак на утро и салат из свёклы. <b>Всего около 1 часа.</b></div><h2>Что готовим</h2><div class="rtitle">▸ Сначала разложи покупки</div><div class="card recipe"><h3>Разложить покупки (10 минут)</h3><div class="tags"><span>Сразу после доставки</span></div><div class="meta">Курица в холодильнике хранится 2–3 дня, а рагу и плов у нас на дни 4 и 6. Поэтому часть мяса сразу в морозилку.</div>
+<div class="ing"><b>Что достать из холодильника и шкафа</b> (отмечай, что приготовил):<ul class="chk"><li><label><input type="checkbox" data-k="d0-store-i0"><span>Пакеты для заморозки или обычные чистые пакеты — 2 шт.</span></label></li><li><label><input type="checkbox" data-k="d0-store-i1"><span>Маркер или ручка — подписать пакеты</span></label></li></ul></div>
+<div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="14" y="4" width="36" height="56" rx="5" fill="#e8f3ee" stroke="#2f7d5b" stroke-width="2.5"/><line x1="14" y1="24" x2="50" y2="24" stroke="#2f7d5b" stroke-width="2.5"/>
+<rect x="18" y="10" width="3" height="10" rx="1" fill="#2f7d5b"/><rect x="18" y="30" width="3" height="14" rx="1" fill="#2f7d5b"/><path d="M36 12 l4 4 m0 -4 l-4 4 M38 10 v8" stroke="#6aa9d8" stroke-width="1.8"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d0-store-s1"><span><b>Этап 1.</b> Курица и мясо — в морозилку</span></label>
+<ol><li>Курица: в двух упаковках около 8 половинок грудки. <b>4 шт. оставь в холодильнике</b> — для сегодняшней гречки.</li><li>Остальные 4 шт. положи в пакет, подпиши «рагу, день 4» и в морозилку.</li><li>Бёдра — в пакет с подписью «плов, день 6» и в морозилку.</li><li>Фарш: посмотри срок годности на упаковке. Если годен до вечера дня 2 — в холодильник. Если меньше — в морозилку и переложи в холодильник вечером дня 1.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="14" y="4" width="36" height="56" rx="5" fill="#e8f3ee" stroke="#2f7d5b" stroke-width="2.5"/><line x1="14" y1="24" x2="50" y2="24" stroke="#2f7d5b" stroke-width="2.5"/>
+<rect x="18" y="10" width="3" height="10" rx="1" fill="#2f7d5b"/><rect x="18" y="30" width="3" height="14" rx="1" fill="#2f7d5b"/><path d="M36 12 l4 4 m0 -4 l-4 4 M38 10 v8" stroke="#6aa9d8" stroke-width="1.8"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d0-store-s2"><span><b>Этап 2.</b> Остальное</span></label>
+<ol><li>Молочное, яйца, морковь, свёклу — в холодильник. Мандарины — туда же или в прохладное место. <b>Бананы — не в холодильник</b>, на стол: в холоде они чернеют. Замороженные овощи — в морозилку.</li><li>Картошку, лук и чеснок — в тёмное прохладное место (шкаф, кладовка), не в холодильник.</li></ol><p class="tip">💡 Сырое мясо клади на нижнюю полку, чтобы сок не капал на готовую еду. Руки после сырой курицы — мыть.</p></div></div></div><div class="rtitle">▸ Курица с гречкой → 4 контейнера + миска</div><div class="card recipe"><h3>Курица с гречкой и овощами в томатно-сметанном соусе</h3><div class="tags"><span>Мультиварка под давлением + кастрюля</span><span>около 40 минут</span><span>6 порций</span></div><div class="meta">≈ 420 ккал на порцию · с соусом, чтобы гречка не была сухой · ужины дней 1–2 на двоих + обеды второго дома</div>
+<div class="ing"><b>Что достать из холодильника и шкафа</b> (отмечай, что приготовил):<ul class="chk"><li><label><input type="checkbox" data-k="d0-grechka-i0"><span>Гречка Увелка в пакетиках — 3 пакетика (остальные 2: 1 — на твой обед в субботу, 1 — в запас)</span></label></li><li><label><input type="checkbox" data-k="d0-grechka-i1"><span>Куриное филе — 4 шт. (половина курицы)</span></label></li><li><label><input type="checkbox" data-k="d0-grechka-i2"><span>Морковь — 1 шт.</span></label></li><li><label><input type="checkbox" data-k="d0-grechka-i3"><span>Лук — 1 шт.</span></label></li><li><label><input type="checkbox" data-k="d0-grechka-i4"><span>Замороженные овощи — 1 пачка</span></label></li><li><label><input type="checkbox" data-k="d0-grechka-i5"><span>Вода — 1½ кружки горячей из чайника (1 — под давление, ½ — в соус)</span></label></li><li><label><input type="checkbox" data-k="d0-grechka-i6"><span>Подсолнечное масло — 1 ст. л.</span></label></li><li><label><input type="checkbox" data-k="d0-grechka-i7"><span>Соль — 1 ч. л. в курицу + 1 ч. л. в воду для гречки</span></label></li><li><label><input type="checkbox" data-k="d0-grechka-i8"><span>Перец, паприка — по 2 щепотки</span></label></li><li><label><input type="checkbox" data-k="d0-grechka-i9"><span><b>Соус:</b> сметана — 4 ст. л., томатная паста — 1 ст. л., чеснок — 2 зубчика</span></label></li></ul></div>
+<div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M18 10 q-4 6 0 10 M30 6 q-4 6 0 10 M42 10 q-4 6 0 10" stroke="#9aa4ad" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="10" y="24" width="44" height="26" rx="4" fill="#7b8790"/><rect x="6" y="22" width="52" height="5" rx="2" fill="#5d6870"/><rect x="2" y="28" width="8" height="4" rx="2" fill="#22262a"/><rect x="54" y="28" width="8" height="4" rx="2" fill="#22262a"/>
+<path d="M18 56 q3 -6 6 0 q3 -6 6 0 q3 -6 6 0 q3 -6 6 0 q3 -6 6 0" fill="#f29c38"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d0-grechka-s1"><span><b>Этап 1.</b> Ставим воду для гречки</span></label>
+<ol><li>Налей в большую кастрюлю воды на ¾ высоты, закрой крышкой и поставь на <b>сильный огонь</b>.</li><li>Пока она закипает (10–15 минут), делай следующие этапы.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="6" y="34" width="52" height="20" rx="4" fill="#d9b68c"/><rect x="10" y="38" width="44" height="12" rx="2" fill="#e8cba5"/>
+<path d="M14 30 L46 14 L50 18 L20 34 Z" fill="#cfd6dc" stroke="#7b8790" stroke-width="1.5"/><rect x="46" y="10" width="12" height="7" rx="2" transform="rotate(-27 52 13)" fill="#22262a"/>
+<circle cx="24" cy="44" r="4" fill="#f29c38"/><circle cx="34" cy="44" r="4" fill="#f29c38"/><rect x="40" y="40" width="10" height="8" rx="2" fill="#f4d9c6"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d0-grechka-s2"><span><b>Этап 2.</b> Нарезка</span></label>
+<ol><li>Лук — полукольцами, морковь — на крупной тёрке.</li><li>Филе — кусочками размером с грецкий орех.</li><li>Вымой руки, нож и доску после сырой курицы.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="10" y="26" width="44" height="30" rx="8" fill="#b9c1c7"/><rect x="18" y="34" width="20" height="14" rx="2" fill="#22262a"/><text x="28" y="45" font-size="9" fill="#ff4d3d" text-anchor="middle" font-family="monospace">ЖАР</text>
+<ellipse cx="32" cy="26" rx="22" ry="5" fill="#3a4148"/><ellipse cx="32" cy="25" rx="17" ry="3" fill="#f29c38"/>
+<g transform="rotate(-35 14 20)"><path d="M6 14 h30 q2 0 2 3 v3 h-34 v-3 q0 -3 2 -3z" fill="#22262a"/></g>
+<path d="M40 14 q-3 -5 0 -9 M48 16 q-3 -5 0 -9" stroke="#9aa4ad" stroke-width="2" fill="none"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d0-grechka-s3"><span><b>Этап 3.</b> Жарка в мультиварке</span></label>
+<ol><li>Режим <b>«Жарка»</b>, «Старт», крышка <b>открыта</b>.</li><li>1 ст. л. масла, подожди 2–3 минуты, выложи курицу. Мешай лопаткой каждые 1–2 минуты 7 минут — пока не станет белой со всех сторон.</li><li>Добавь лук и морковь — ещё 5 минут.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M18 18 q-4 -8 6 -10 h16 q10 2 6 10 l2 32 q0 6 -6 6 h-20 q-6 0 -6 -6 z" fill="#f5f0e6" stroke="#7b8790" stroke-width="2"/>
+<g fill="#8a5a2b"><circle cx="24" cy="30" r="2"/><circle cx="31" cy="27" r="2"/><circle cx="38" cy="31" r="2"/><circle cx="27" cy="38" r="2"/><circle cx="35" cy="40" r="2"/><circle cx="25" cy="47" r="2"/><circle cx="33" cy="48" r="2"/><circle cx="40" cy="45" r="2"/></g>
+<path d="M30 8 q2 -6 6 -2" stroke="#7b8790" stroke-width="2" fill="none"/><path d="M50 14 l8 -8 M54 20 l8 -6" stroke="#22262a" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d0-grechka-s4"><span><b>Этап 4.</b> Гречка в кастрюлю</span></label>
+<ol><li>Вода закипела? Посоли (1 ч. л.) и опусти <b>3 пакетика</b> — они должны быть полностью под водой.</li><li>Огонь — <b>средний</b>, крышка со щелью. Время варки — как на коробке, обычно <b>15–20 минут</b>. Засеки на телефоне.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="10" y="26" width="44" height="30" rx="8" fill="#b9c1c7"/><rect x="18" y="34" width="20" height="14" rx="2" fill="#22262a"/><text x="28" y="45" font-size="9" fill="#ff4d3d" text-anchor="middle" font-family="monospace">5:00</text>
+<path d="M8 26 q24 -22 48 0 z" fill="#22262a"/><rect x="38" y="10" width="6" height="7" rx="2" fill="#e04b3a"/><rect x="26" y="12" width="12" height="4" rx="2" fill="#5d6870"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d0-grechka-s5"><span><b>Этап 5.</b> Под давлением</span></label>
+<ol><li>На мультиварке нажми <b>«Отмена»</b>.</li><li>Высыпь к курице пачку замороженных овощей, посоли (1 ч. л.), поперчи, паприка. Влей 1 кружку горячей воды и поскреби лопаткой дно.</li><li>Протри верхний край чаши. Крышку на место, поверни до щелчка.</li><li>Клапан — <b>«Закрыто»</b>. Режим <b>«Тушение»</b>, <b>3 минуты</b>, «Старт».</li><li>Около 10 минут набирается давление — курица в это время доходит. Поэтому на таймере так мало.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M4 50 q28 -30 56 0 z" fill="#22262a"/><g transform="rotate(30 32 30)"><rect x="26" y="24" width="12" height="16" rx="3" fill="#e04b3a"/></g>
+<path d="M30 20 q-6 -6 0 -12 q6 -6 0 -6 M38 20 q6 -8 2 -14 M24 22 q-8 -4 -8 -12" stroke="#9aa4ad" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M50 6 l8 14 h-16 z" fill="#f29c38"/><text x="50" y="18" font-size="9" fill="#fff" text-anchor="middle" font-family="Arial" font-weight="bold">!</text>
+<text x="32" y="63" font-size="8" fill="#22262a" text-anchor="middle" font-family="Arial" font-weight="bold">ОТКРЫТО</text></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d0-grechka-s6"><span><b>Этап 6.</b> Быстрый сброс давления</span></label>
+<ol><li>После сигнала поверни клапан в «Открыто» <b>ложкой</b>, рука и лицо — сбоку. Пойдёт струя пара.</li><li>Когда пар перестал идти и поплавок опустился — открой крышку <b>от себя</b>.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M6 30 H58 C58 46 46 56 32 56 C18 56 6 46 6 30 Z" fill="#b9c1c7"/><ellipse cx="32" cy="30" rx="26" ry="6" fill="#d9b68c"/>
+<path d="M44 4 L32 32" stroke="#a0763d" stroke-width="5" stroke-linecap="round"/><path d="M18 26 a10 4 0 1 0 20 0" stroke="#fff" stroke-width="2" fill="none"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d0-grechka-s7"><span><b>Этап 7.</b> Делаем соус и достаём гречку</span></label>
+<ol><li>В кружке смешай ½ кружки горячей воды, 1 ст. л. томатной пасты и 4 ст. л. сметаны до гладкости. Раздави туда 2 зубчика чеснока.</li><li>Вылей в чашу к курице и перемешай. Режим <b>«Жарка»</b>, крышка открыта, <b>3 минуты</b>, помешивая, — соус закипит и чуть загустеет. Нажми «Отмена». Попробуй, досоли.</li><li>Соуса должно быть много — курица почти плавает. Так и надо: половину впитает гречка.</li><li>Гречку достань: подцепи пакетик вилкой за петельку, подержи над кастрюлей 10 секунд, разрежь ножницами и высыпь в миску. Так все 3. <b>В чашу к курице не высыпай.</b></li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><g fill="#e8f3ee" stroke="#2f7d5b" stroke-width="2"><rect x="8" y="8" width="22" height="18" rx="3"/><rect x="34" y="8" width="22" height="18" rx="3"/><rect x="8" y="30" width="22" height="18" rx="3"/><rect x="34" y="30" width="22" height="18" rx="3"/></g>
+<g fill="#c98a3a"><rect x="12" y="13" width="14" height="8" rx="2"/><rect x="38" y="13" width="14" height="8" rx="2"/><rect x="12" y="35" width="14" height="8" rx="2"/><rect x="38" y="35" width="14" height="8" rx="2"/></g>
+<text x="32" y="61" font-size="9" fill="#2f7d5b" text-anchor="middle" font-family="Arial" font-weight="bold">× 4</text></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d0-grechka-s8"><span><b>Этап 8.</b> Раскладываем</span></label>
+<ol><li>Сначала гречку: по кругу ложкой в 4 контейнера и миску (в миску — двойную порцию).</li><li>Сверху так же по кругу — курицу с овощами и <b>весь соус</b>, пока чаша не опустеет. Не перемешивай: соус сам стечёт в гречку, но не впитается весь за ночь.</li><li><b>4 контейнера</b> — ужины на двоих на 2 дня. <b>2 порции</b> — в миску с крышкой (или накрой тарелкой): это обеды второго человека дома на 2 дня.</li><li>Остуди 20 минут без крышек, закрой и в холодильник.</li></ol><p class="tip">💡 При разогреве показалось сухо — влей в контейнер 2 ст. л. воды или положи ложку сметаны. Гречка жестковата — в следующий раз вари пакетики на 3 минуты дольше.</p></div></div></div><div class="rtitle">▸ Овсянка на завтра</div><div class="card recipe"><h3>Ленивая овсянка из пакетика (без варки)</h3><div class="tags"><span>Без готовки</span><span>2 минуты вечером</span><span>2 порции</span></div><div class="meta">≈ 250 ккал на порцию · каша «Быстров» уже с ягодами и сладкая — ничего добавлять не нужно</div>
+<div class="ing"><b>Что достать из холодильника и шкафа</b> (отмечай, что приготовил):<ul class="chk"><li><label><input type="checkbox" data-k="d0-oats-i0"><span>Каша «Быстров» без варки — 2 пакетика (по 1 на человека)</span></label></li><li><label><input type="checkbox" data-k="d0-oats-i1"><span>Молоко — 1 кружка (по ½ кружки на пакетик)</span></label></li></ul></div>
+<div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="12" y="16" width="32" height="38" rx="5" fill="#f5f0e6" stroke="#2f7d5b" stroke-width="2.5"/><path d="M44 24 h6 a6 6 0 0 1 0 14 h-6" stroke="#2f7d5b" stroke-width="2.5" fill="none"/>
+<rect x="15" y="26" width="26" height="25" rx="3" fill="#e8d8b8"/><g fill="#c9a56a"><circle cx="20" cy="32" r="2"/><circle cx="27" cy="36" r="2"/><circle cx="34" cy="31" r="2"/><circle cx="23" cy="43" r="2"/><circle cx="33" cy="44" r="2"/></g>
+<path d="M22 10 q-3 -4 0 -8 M32 10 q-3 -4 0 -8" stroke="#9aa4ad" stroke-width="2" fill="none"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d0-oats-s1"><span><b>Этап 1.</b> Пакетик и молоко</span></label>
+<ol><li>Возьми 2 кружки (или банки). Высыпь в каждую по 1 пакетику каши.</li><li>Влей в каждую по <b>½ кружки</b> холодного молока и перемешай ложкой до дна, чтобы не было сухих комочков.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="14" y="4" width="36" height="56" rx="5" fill="#e8f3ee" stroke="#2f7d5b" stroke-width="2.5"/><line x1="14" y1="24" x2="50" y2="24" stroke="#2f7d5b" stroke-width="2.5"/>
+<rect x="18" y="10" width="3" height="10" rx="1" fill="#2f7d5b"/><rect x="18" y="30" width="3" height="14" rx="1" fill="#2f7d5b"/><path d="M36 12 l4 4 m0 -4 l-4 4 M38 10 v8" stroke="#6aa9d8" stroke-width="1.8"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d0-oats-s2"><span><b>Этап 2.</b> В холодильник</span></label>
+<ol><li>Накрой блюдцем или крышкой и поставь в холодильник.</li><li>Утром перемешай и ешь холодной. Хочется тёплой — 1 минута в микроволновке.</li></ol><p class="tip">💡 Густо — утром добавь 2–3 ст. л. молока или кефира. Жидко — в следующий раз чуть меньше молока. Хранится до 2 суток.</p></div></div></div><div class="rtitle">▸ Салат из свёклы на 2 ужина</div><div class="card recipe"><h3>Салат из свёклы с чесноком и сметаной</h3><div class="tags"><span>Без готовки</span><span>5 минут</span><span>на 2 ужина для двоих</span></div><div class="meta">≈ 80 ккал на порцию · свёкла уже сварена в пачке — только натереть</div>
+<div class="ing"><b>Что достать из холодильника и шкафа</b> (отмечай, что приготовил):<ul class="chk"><li><label><input type="checkbox" data-k="d0-beet-i0"><span>Свёкла варёная — 1 пачка (500 г)</span></label></li><li><label><input type="checkbox" data-k="d0-beet-i1"><span>Чеснок — 1 зубчик</span></label></li><li><label><input type="checkbox" data-k="d0-beet-i2"><span>Сметана — 2 ст. л.</span></label></li><li><label><input type="checkbox" data-k="d0-beet-i3"><span>Соль — 2 щепотки</span></label></li></ul></div>
+<div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M20 10 L44 10 L50 56 L14 56 Z" fill="#cfd6dc" stroke="#7b8790" stroke-width="2"/><rect x="26" y="4" width="12" height="8" rx="3" fill="#22262a"/>
+<g fill="#7b8790"><circle cx="26" cy="22" r="2"/><circle cx="34" cy="22" r="2"/><circle cx="25" cy="32" r="2"/><circle cx="33" cy="32" r="2"/><circle cx="40" cy="32" r="2"/><circle cx="24" cy="42" r="2"/><circle cx="32" cy="42" r="2"/><circle cx="40" cy="42" r="2"/></g>
+<path d="M52 50 q4 -6 8 0" stroke="#f29c38" stroke-width="3" fill="none"/><path d="M50 56 q5 -5 10 0" stroke="#f29c38" stroke-width="3" fill="none"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d0-beet-s1"><span><b>Этап 1.</b> Натираем</span></label>
+<ol><li>Открой пачку над раковиной и слей сок — он ярко красит.</li><li>Натри свёклу на крупной тёрке в миску.</li></ol><p class="tip">💡 Свёкла красит руки и доску. Можно надеть на руку пакет, а доску и тёрку сразу помыть.</p></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M6 30 H58 C58 46 46 56 32 56 C18 56 6 46 6 30 Z" fill="#2f7d5b"/><ellipse cx="32" cy="30" rx="26" ry="6" fill="#3e9a72"/><ellipse cx="32" cy="29" rx="20" ry="4" fill="#f5f0e6"/>
+<path d="M40 8 L30 30" stroke="#a0763d" stroke-width="4" stroke-linecap="round"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d0-beet-s2"><span><b>Этап 2.</b> Заправляем</span></label>
+<ol><li>Чеснок почисти и раздави ножом как можно мельче (или натри на мелкой тёрке).</li><li>Добавь в свёклу чеснок, 2 ст. л. сметаны и 2 щепотки соли. Перемешай.</li><li>Попробуй: пресно — щепотка соли.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="14" y="4" width="36" height="56" rx="5" fill="#e8f3ee" stroke="#2f7d5b" stroke-width="2.5"/><line x1="14" y1="24" x2="50" y2="24" stroke="#2f7d5b" stroke-width="2.5"/>
+<rect x="18" y="10" width="3" height="10" rx="1" fill="#2f7d5b"/><rect x="18" y="30" width="3" height="14" rx="1" fill="#2f7d5b"/><path d="M36 12 l4 4 m0 -4 l-4 4 M38 10 v8" stroke="#6aa9d8" stroke-width="1.8"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d0-beet-s3"><span><b>Этап 3.</b> Храним</span></label>
+<ol><li>Накрой миску тарелкой или крышкой и в холодильник — хранится 2 дня.</li><li>К ужину — по 3 большие ложки на человека.</li></ol></div></div></div><div class="navnext"><button data-go="how">← Как пользоваться</button><button data-go="d1">День 1 →</button></div></section><section class="tab" id="tab-d1" hidden><h1>День 1 · понедельник 21.12</h1><div class="eat">
+<div class="meal"><div class="mt">☀️ Завтрак дома</div><div>Ленивая овсянка из кружки в холодильнике</div></div>
+<div class="meal"><div class="mt">🍽 Обед</div><div>Ты — на работе. Второй — дома: <b>курица с гречкой</b> из миски (разогреть).</div></div>
+<div class="meal"><div class="mt">🍌 Перекус после работы</div><div>Кальмар — горсть + кефир</div></div>
+<div class="meal"><div class="mt">🌙 Ужин дома</div><div>Курица с гречкой. Разогрей контейнер (микроволновка 2–3 мин, крышку приоткрыть или на сковороде с 2 ложками воды под крышкой 5 мин). Салат: <b>свёкла с чесноком</b>.</div></div></div><div class="note">Вечером: 15 минут — сварить яйца на завтраки дней 2 и 4 и собрать бутерброды на утро. Освободившиеся контейнеры помой. Если фарш лежит в морозилке — переложи его в холодильник на завтра.</div><h2>Что готовим</h2><!-- обед на выходные перенесён в день 6: <div class="rtitle">▸ Твой обед на субботу и воскресенье</div><div class="card recipe"><h3>Гречка с варёными яйцами</h3><div class="tags"><span>Кастрюля</span><span>20 минут, днём</span><span>2 порции — тебе на сб и вс</span></div><div class="meta">≈ 450 ккал на порцию · курицы с гречкой хватает только на ужины и обеды второго, поэтому тебе в выходные — отдельно</div>
+<div class="ing"><b>Что достать из холодильника и шкафа</b> (отмечай, что приготовил):<ul class="chk"><li><label><input type="checkbox" data-k="d1-lunch-i0"><span>Гречка Увелка — 2 пакетика (оставшиеся)</span></label></li><li><label><input type="checkbox" data-k="d1-lunch-i1"><span>Яйца — 4 шт.</span></label></li><li><label><input type="checkbox" data-k="d1-lunch-i2"><span>Соль — 1 ч. л. в воду</span></label></li><li><label><input type="checkbox" data-k="d1-lunch-i3"><span>Сметана — 2 ст. л. (по 1 на порцию)</span></label></li></ul></div>
+<div class="stage"><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d1-lunch-s1"><span><b>Этап 1.</b> Варим всё в одной кастрюле</span></label>
+<ol><li>Налей в кастрюлю воды на ¾, поставь на <b>сильный огонь</b> под крышкой.</li><li>Вода закипела — посоли (1 ч. л.), опусти 2 пакетика гречки. Яйца аккуратно опусти столовой ложкой туда же, по одному.</li><li>Огонь средний. Через <b>10 минут</b> достань яйца ложкой и залей холодной водой. Гречку вари ещё 5–10 минут, как на коробке.</li></ol></div></div><div class="stage"><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d1-lunch-s2"><span><b>Этап 2.</b> Делим</span></label>
+<ol><li>Достань пакетики вилкой, дай стечь воде, разрежь и высыпь гречку в миску. Раздели пополам.</li><li>Одна половина + 2 яйца + 1 ст. л. сметаны — обед сегодня.</li><li>Вторую половину — в тарелку, накрой другой тарелкой и в холодильник, 2 яйца — туда же в скорлупе. Это обед на завтра.</li></ol><p class="tip">💡 Контейнеры заняты ужинами, поэтому завтрашняя порция — в тарелке под тарелкой. Разогреть в микроволновке 2 минуты.</p></div></div></div> --><div class="rtitle">▸ Завтрак на дни 2 и 4: яйца и бутерброды</div><div class="card recipe"><h3>Варёные яйца + бутерброды с сыром</h3><div class="tags"><span>Кастрюля</span><span>15 минут</span><span>2 завтрака на двоих</span></div><div class="meta">≈ 350 ккал на порцию (1 яйцо + 2 бутерброда) · вместо запеканки</div>
+<div class="ing"><b>Что достать из холодильника и шкафа</b> (отмечай, что приготовил):<ul class="chk"><li><label><input type="checkbox" data-k="d1-bfast-i0"><span>Яйца — 4 шт.</span></label></li><li><label><input type="checkbox" data-k="d1-bfast-i1"><span>Хлеб зерновой — 4 ломтика сегодня + 4 вечером дня 3</span></label></li><li><label><input type="checkbox" data-k="d1-bfast-i2"><span>Сыр нарезка — 4 ломтика сегодня + 4 вечером дня 3</span></label></li></ul></div>
+<div class="stage"><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d1-bfast-s1"><span><b>Этап 1.</b> Варим яйца</span></label>
+<ol><li>Положи 4 яйца в кастрюлю, залей холодной водой на палец выше.</li><li>Сильный огонь. Закипело — средний огонь, <b>10 минут</b>.</li><li>Слей кипяток, залей холодной водой на 5 минут. В холодильник прямо в скорлупе — хранятся до 5 дней.</li></ol></div></div><div class="stage"><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d1-bfast-s2"><span><b>Этап 2.</b> Бутерброды</span></label>
+<ol><li>На 4 ломтика хлеба положи по ломтику сыра.</li><li>Сложи в пакет, завяжи и в холодильник. Утром — 2 бутерброда и 1 яйцо на человека.</li><li>Вечером дня 3 сделай так же ещё 4 бутерброда (яйца уже сварены).</li></ol><p class="tip">💡 Хочется тёплого — бутерброд на 20–30 секунд в микроволновку, сыр расплавится.</p></div></div></div><!-- старая запеканка (убрана): <div class="rtitle">▸ Запеканка на завтрак (дни 2 и 4)</div><div class="card recipe"><h3>Творожная запеканка в мультиварке</h3><div class="tags"><span>Мультиварка · без давления</span><span>10 мин работы + 55 мин сама</span><span>4 порции</span></div><div class="meta">≈ 320 ккал на порцию (четверть) · завтрак на дни 2 и 4</div>
+<div class="ing"><b>Что достать из холодильника и шкафа</b> (отмечай, что приготовил):<ul class="chk"><li><label><input type="checkbox" data-k="d1-zapekanka-i0"><span>Творог «Из села Удоево» 5% — 2 пачки по 315 г</span></label></li><li><label><input type="checkbox" data-k="d1-zapekanka-i1"><span>Яйца — 2 шт.</span></label></li><li><label><input type="checkbox" data-k="d1-zapekanka-i2"><span>Каша «Быстров» — 1 пакетик (вместо хлопьев)</span></label></li><li><label><input type="checkbox" data-k="d1-zapekanka-i3"><span>Сметана — 3 ст. л.</span></label></li><li><label><input type="checkbox" data-k="d1-zapekanka-i4"><span>Сахар — 1 ст. л. (каша уже сладкая)</span></label></li><li><label><input type="checkbox" data-k="d1-zapekanka-i5"><span>Банан — 1 шт. (спелый, с пятнышками — он слаще)</span></label></li><li><label><input type="checkbox" data-k="d1-zapekanka-i6"><span>Соль — щепотка</span></label></li><li><label><input type="checkbox" data-k="d1-zapekanka-i7"><span>Подсолнечное масло — ½ ч. л. (смазать чашу)</span></label></li></ul></div>
+<div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M6 30 H58 C58 46 46 56 32 56 C18 56 6 46 6 30 Z" fill="#2f7d5b"/><ellipse cx="32" cy="30" rx="26" ry="6" fill="#3e9a72"/><ellipse cx="32" cy="29" rx="20" ry="4" fill="#f5f0e6"/>
+<path d="M40 8 L30 30" stroke="#a0763d" stroke-width="4" stroke-linecap="round"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d1-zapekanka-s1"><span><b>Этап 1.</b> Творожная масса</span></label>
+<ol><li>Высыпь обе пачки творога в миску и разминай вилкой 2–3 минуты, прижимая к стенкам, пока не исчезнут комки крупнее горошины.</li><li>Разбей яйца по одному в кружку (чтобы не попала скорлупа) и вылей в творог.</li><li>Добавь 1 ст. л. сахара, 3 ст. л. сметаны, щепотку соли и высыпь 1 пакетик каши «Быстров». Перемешай ложкой.</li><li>Оставь на 10 минут, чтобы хлопья набухли.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M10 22 C14 46 38 58 56 46 C58 44 56 40 52 42 C38 50 22 40 18 20 C17 16 10 16 10 22 Z" fill="#f5d33b" stroke="#c9a11d" stroke-width="2"/><path d="M12 18 l-2 -6" stroke="#6b4f1d" stroke-width="3" stroke-linecap="round"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d1-zapekanka-s2"><span><b>Этап 2.</b> Банан</span></label>
+<ol><li>Почисти банан и разомни его вилкой в пюре прямо в миске с творогом.</li><li>Перемешай — банан сделает запеканку сладкой и нежной.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="10" y="26" width="44" height="30" rx="8" fill="#b9c1c7"/><rect x="18" y="34" width="20" height="14" rx="2" fill="#22262a"/><text x="28" y="45" font-size="9" fill="#ff4d3d" text-anchor="middle" font-family="monospace">ЖАР</text>
+<ellipse cx="32" cy="26" rx="22" ry="5" fill="#3a4148"/><ellipse cx="32" cy="25" rx="17" ry="3" fill="#f29c38"/>
+<g transform="rotate(-35 14 20)"><path d="M6 14 h30 q2 0 2 3 v3 h-34 v-3 q0 -3 2 -3z" fill="#22262a"/></g>
+<path d="M40 14 q-3 -5 0 -9 M48 16 q-3 -5 0 -9" stroke="#9aa4ad" stroke-width="2" fill="none"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d1-zapekanka-s3"><span><b>Этап 3.</b> В чашу мультиварки</span></label>
+<ol><li>Налей ½ ч. л. масла на бумажную салфетку и протри дно и стенки чаши до половины высоты.</li><li>Выложи массу и разровняй ложкой.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M4 50 q28 -30 56 0 z" fill="#22262a"/><g transform="rotate(30 32 30)"><rect x="26" y="24" width="12" height="16" rx="3" fill="#e04b3a"/></g>
+<path d="M30 20 q-6 -6 0 -12 q6 -6 0 -6 M38 20 q6 -8 2 -14 M24 22 q-8 -4 -8 -12" stroke="#9aa4ad" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M50 6 l8 14 h-16 z" fill="#f29c38"/><text x="50" y="18" font-size="9" fill="#fff" text-anchor="middle" font-family="Arial" font-weight="bold">!</text>
+<text x="32" y="63" font-size="8" fill="#22262a" text-anchor="middle" font-family="Arial" font-weight="bold">ОТКРЫТО</text></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d1-zapekanka-s4"><span><b>Этап 4.</b> Выпекаем без давления</span></label>
+<ol><li>Закрой крышку и поверни до щелчка.</li><li>Клапан поставь в <b>«Открыто»</b> — давление здесь не нужно, иначе запеканка выйдет плотной и мокрой.</li><li>Режим <b>«Выпечка»</b>, время <b>55 минут</b>, «Старт». (Нет «Выпечки» — «Мультиповар», 140 °C, 55 минут.)</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><circle cx="32" cy="36" r="22" fill="#fff" stroke="#2f7d5b" stroke-width="3"/><rect x="28" y="6" width="8" height="6" rx="2" fill="#2f7d5b"/>
+<path d="M32 36 L32 20 M32 36 L42 42" stroke="#22262a" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="36" r="3" fill="#e04b3a"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d1-zapekanka-s5"><span><b>Этап 5.</b> Проверка и остывание</span></label>
+<ol><li>После сигнала нажми <b>«Отмена»</b>, чтобы не включился подогрев.</li><li>Открой крышку. Верх должен быть сухим и упругим, края — румяными. Если середина мокрая и дрожит — ещё 15 минут «Выпечки».</li><li>Оставь остывать <b>20 минут</b> с открытой крышкой прямо в чаше. Горячая — развалится.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><ellipse cx="32" cy="38" rx="28" ry="14" fill="#fff" stroke="#9aa4ad" stroke-width="2"/><ellipse cx="32" cy="36" rx="18" ry="8" fill="#f2e3b5"/>
+<path d="M18 36 h28 M32 28 v16" stroke="#d6b86a" stroke-width="1.5"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d1-zapekanka-s6"><span><b>Этап 6.</b> Достаём и режем</span></label>
+<ol><li>Достань чашу в прихватках. Проведи лопаткой по краю.</li><li>Накрой чашу плоской тарелкой, придержи и переверни — запеканка выпадет.</li><li>Разрежь на 4 части крест-накрест, накрой второй тарелкой, в холодильник.</li></ol><p class="tip">💡 Хранится до 3 суток. Утром — по куску на человека, можно с ложкой сметаны.</p></div></div></div> --><div class="navnext"><button data-go="d0">← Подготовка</button><button data-go="d2">День 2 →</button></div></section><section class="tab" id="tab-d2" hidden><h1>День 2 · вторник 22.12</h1><div class="eat">
+<div class="meal"><div class="mt">☀️ Завтрак дома</div><div>2 бутерброда с сыром + варёное яйцо (собраны с вечера)</div></div>
+<div class="meal"><div class="mt">🍽 Обед</div><div>Ты — на работе. Второй — дома: <b>курица с гречкой</b> из миски (разогреть).</div></div>
+<div class="meal"><div class="mt">🍌 Перекус после работы</div><div>Сыр-косичка + 2 мандарина</div></div>
+<div class="meal"><div class="mt">🌙 Ужин дома</div><div>Курица с гречкой (последние контейнеры). Разогрей контейнер (микроволновка 2–3 мин, крышку приоткрыть или на сковороде с 2 ложками воды под крышкой 5 мин). Салат: <b>свёкла с чесноком</b>.</div></div></div><div class="note">Вечером: <b>готовка №2</b> — макароны по-флотски на 2 дня (около 40 минут) и овсянка на утро. К этому моменту все 4 контейнера свободны — помой.</div><h2>Что готовим</h2><div class="rtitle">▸ Макароны по-флотски → 4 контейнера + миска</div><div class="card recipe"><h3>Макароны по-флотски</h3><div class="tags"><span>Кастрюля + сковорода</span><span>около 40 минут</span><span>6 порций</span></div><div class="meta">≈ 430 ккал на порцию · ужины дней 3–4 на двоих + обеды второго дома</div>
+<div class="ing"><b>Что достать из холодильника и шкафа</b> (отмечай, что приготовил):<ul class="chk"><li><label><input type="checkbox" data-k="d2-flotski-i0"><span>Макароны Makfa «Спирали» — вся пачка (450 г)</span></label></li><li><label><input type="checkbox" data-k="d2-flotski-i1"><span>Куриный фарш «Индилайт» — 1 пачка</span></label></li><li><label><input type="checkbox" data-k="d2-flotski-i2"><span>Лук — 2 шт.</span></label></li><li><label><input type="checkbox" data-k="d2-flotski-i3"><span>Морковь — 1 шт.</span></label></li><li><label><input type="checkbox" data-k="d2-flotski-i4"><span>Томатная паста — 2 ст. л.</span></label></li><li><label><input type="checkbox" data-k="d2-flotski-i5"><span>Вода — ½ кружки (для соуса)</span></label></li><li><label><input type="checkbox" data-k="d2-flotski-i6"><span>Чеснок — 2 зубчика</span></label></li><li><label><input type="checkbox" data-k="d2-flotski-i7"><span>Подсолнечное масло — 1 ст. л.</span></label></li><li><label><input type="checkbox" data-k="d2-flotski-i8"><span>Соль — 1 ст. л. в воду + 1 ч. л. в фарш</span></label></li><li><label><input type="checkbox" data-k="d2-flotski-i9"><span>Перец, паприка — по 2 щепотки</span></label></li></ul></div>
+<div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M18 10 q-4 6 0 10 M30 6 q-4 6 0 10 M42 10 q-4 6 0 10" stroke="#9aa4ad" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="10" y="24" width="44" height="26" rx="4" fill="#7b8790"/><rect x="6" y="22" width="52" height="5" rx="2" fill="#5d6870"/><rect x="2" y="28" width="8" height="4" rx="2" fill="#22262a"/><rect x="54" y="28" width="8" height="4" rx="2" fill="#22262a"/>
+<path d="M18 56 q3 -6 6 0 q3 -6 6 0 q3 -6 6 0 q3 -6 6 0 q3 -6 6 0" fill="#f29c38"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d2-flotski-s1"><span><b>Этап 1.</b> Ставим воду для макарон</span></label>
+<ol><li>Налей в большую кастрюлю воды на ¾ высоты, закрой крышкой, поставь на <b>сильный огонь</b>.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="6" y="34" width="52" height="20" rx="4" fill="#d9b68c"/><rect x="10" y="38" width="44" height="12" rx="2" fill="#e8cba5"/>
+<path d="M14 30 L46 14 L50 18 L20 34 Z" fill="#cfd6dc" stroke="#7b8790" stroke-width="1.5"/><rect x="46" y="10" width="12" height="7" rx="2" transform="rotate(-27 52 13)" fill="#22262a"/>
+<circle cx="24" cy="44" r="4" fill="#f29c38"/><circle cx="34" cy="44" r="4" fill="#f29c38"/><rect x="40" y="40" width="10" height="8" rx="2" fill="#f4d9c6"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d2-flotski-s2"><span><b>Этап 2.</b> Нарезка</span></label>
+<ol><li>Лук — мелко, морковь — на крупной тёрке, чеснок почисти и раздави ножом.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><ellipse cx="26" cy="34" rx="22" ry="9" fill="#22262a"/><ellipse cx="26" cy="32" rx="18" ry="6" fill="#3a4148"/><rect x="46" y="29" width="16" height="5" rx="2" fill="#a0763d"/>
+<circle cx="20" cy="31" r="3" fill="#f29c38"/><circle cx="29" cy="32" r="3" fill="#f4d9c6"/><circle cx="25" cy="29" r="2" fill="#f5e6a8"/>
+<path d="M12 54 q3 -6 6 0 q3 -6 6 0 q3 -6 6 0 q3 -6 6 0" fill="#f29c38"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d2-flotski-s3"><span><b>Этап 3.</b> Лук и морковь</span></label>
+<ol><li>Сковорода на <b>средний огонь</b>, 1 ст. л. масла, через минуту — лук. Мешай 3 минуты.</li><li>Добавь морковь и жарь ещё 3 минуты.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><ellipse cx="26" cy="34" rx="22" ry="9" fill="#22262a"/><ellipse cx="26" cy="32" rx="18" ry="6" fill="#3a4148"/><rect x="46" y="29" width="16" height="5" rx="2" fill="#a0763d"/>
+<circle cx="20" cy="31" r="3" fill="#f29c38"/><circle cx="29" cy="32" r="3" fill="#f4d9c6"/><circle cx="25" cy="29" r="2" fill="#f5e6a8"/>
+<path d="M12 54 q3 -6 6 0 q3 -6 6 0 q3 -6 6 0 q3 -6 6 0" fill="#f29c38"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d2-flotski-s4"><span><b>Этап 4.</b> Фарш</span></label>
+<ol><li>Огонь — <b>сильный</b>. Выложи фарш и сразу разбивай его лопаткой на мелкие крошки.</li><li>Мешай и разбивай комки каждую минуту <b>10 минут</b>: сначала фарш розовый и пускает сок, потом сок выпарится, и он станет светлым и рассыпчатым.</li><li>Посоли (1 ч. л.), поперчи, паприка. Вымой руки, если трогал сырой фарш.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="12" y="16" width="32" height="38" rx="5" fill="#f5f0e6" stroke="#2f7d5b" stroke-width="2.5"/><path d="M44 24 h6 a6 6 0 0 1 0 14 h-6" stroke="#2f7d5b" stroke-width="2.5" fill="none"/>
+<rect x="15" y="26" width="26" height="25" rx="3" fill="#e8d8b8"/><g fill="#c9a56a"><circle cx="20" cy="32" r="2"/><circle cx="27" cy="36" r="2"/><circle cx="34" cy="31" r="2"/><circle cx="23" cy="43" r="2"/><circle cx="33" cy="44" r="2"/></g>
+<path d="M22 10 q-3 -4 0 -8 M32 10 q-3 -4 0 -8" stroke="#9aa4ad" stroke-width="2" fill="none"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d2-flotski-s5"><span><b>Этап 5.</b> Соус</span></label>
+<ol><li>В кружке размешай 2 ст. л. томатной пасты в ½ кружки воды, вылей в фарш, добавь чеснок.</li><li>Огонь — <b>слабый</b>, крышка, <b>5 минут</b>. Выключи.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M18 10 q-4 6 0 10 M30 6 q-4 6 0 10 M42 10 q-4 6 0 10" stroke="#9aa4ad" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="10" y="24" width="44" height="26" rx="4" fill="#7b8790"/><rect x="6" y="22" width="52" height="5" rx="2" fill="#5d6870"/><rect x="2" y="28" width="8" height="4" rx="2" fill="#22262a"/><rect x="54" y="28" width="8" height="4" rx="2" fill="#22262a"/>
+<path d="M18 56 q3 -6 6 0 q3 -6 6 0 q3 -6 6 0 q3 -6 6 0 q3 -6 6 0" fill="#f29c38"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d2-flotski-s6"><span><b>Этап 6.</b> Варим макароны</span></label>
+<ol><li>Вода кипит бурно? Положи 1 ст. л. соли, высыпь <b>всю пачку</b> и <b>сразу перемешай</b>, чтобы не слиплись.</li><li>Когда снова закипит — огонь средний. Вари столько минут, сколько написано на пачке, <b>минус 1 минута</b>. Перемешай 2–3 раза.</li><li>Достань одну макаронину, остуди и откуси: мягкая, но чуть упругая внутри — готово.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M6 30 H58 C58 46 46 56 32 56 C18 56 6 46 6 30 Z" fill="#b9c1c7"/><ellipse cx="32" cy="30" rx="26" ry="6" fill="#d9b68c"/>
+<path d="M44 4 L32 32" stroke="#a0763d" stroke-width="5" stroke-linecap="round"/><path d="M18 26 a10 4 0 1 0 20 0" stroke="#fff" stroke-width="2" fill="none"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d2-flotski-s7"><span><b>Этап 7.</b> Сливаем и смешиваем</span></label>
+<ol><li>Слей воду через дуршлаг. Без дуршлага — придерживай крышку со щелью и сливай осторожно, пар горячий.</li><li>Высыпь фарш с соусом в кастрюлю к макаронам и хорошо перемешай.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><g fill="#e8f3ee" stroke="#2f7d5b" stroke-width="2"><rect x="8" y="8" width="22" height="18" rx="3"/><rect x="34" y="8" width="22" height="18" rx="3"/><rect x="8" y="30" width="22" height="18" rx="3"/><rect x="34" y="30" width="22" height="18" rx="3"/></g>
+<g fill="#c98a3a"><rect x="12" y="13" width="14" height="8" rx="2"/><rect x="38" y="13" width="14" height="8" rx="2"/><rect x="12" y="35" width="14" height="8" rx="2"/><rect x="38" y="35" width="14" height="8" rx="2"/></g>
+<text x="32" y="61" font-size="9" fill="#2f7d5b" text-anchor="middle" font-family="Arial" font-weight="bold">× 4</text></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d2-flotski-s8"><span><b>Этап 8.</b> Раскладываем</span></label>
+<ol><li>Раздели на 6 порций: по кругу по ложке в 4 контейнера и миску (в миску — двойную порцию).</li><li><b>4 контейнера</b> — ужины на двоих на 2 дня. <b>2 порции</b> — в миску с крышкой (или накрой тарелкой): это обеды второго человека дома на 2 дня.</li><li>Остуди 20 минут без крышек, закрой и в холодильник.</li></ol><p class="tip">💡 Макароны слиплись — в следующий раз больше воды и мешать сразу. Суховато при разогреве — добавь в контейнер 1–2 ст. л. воды.</p></div></div></div><div class="rtitle">▸ Овсянка на завтра</div><details class="card recipe"><summary><h3>Ленивая овсянка из пакетика (без варки)</h3><div class="tags"><span>Без готовки</span><span>2 минуты вечером</span><span>2 порции</span></div><span class="more">Показать рецепт ▾</span></summary><div class="meta">≈ 250 ккал на порцию · каша «Быстров» уже с ягодами и сладкая — ничего добавлять не нужно</div>
+<div class="ing"><b>Что достать из холодильника и шкафа</b> (отмечай, что приготовил):<ul class="chk"><li><label><input type="checkbox" data-k="d2-oats-i0"><span>Каша «Быстров» без варки — 2 пакетика (по 1 на человека)</span></label></li><li><label><input type="checkbox" data-k="d2-oats-i1"><span>Молоко — 1 кружка (по ½ кружки на пакетик)</span></label></li></ul></div>
+<div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="12" y="16" width="32" height="38" rx="5" fill="#f5f0e6" stroke="#2f7d5b" stroke-width="2.5"/><path d="M44 24 h6 a6 6 0 0 1 0 14 h-6" stroke="#2f7d5b" stroke-width="2.5" fill="none"/>
+<rect x="15" y="26" width="26" height="25" rx="3" fill="#e8d8b8"/><g fill="#c9a56a"><circle cx="20" cy="32" r="2"/><circle cx="27" cy="36" r="2"/><circle cx="34" cy="31" r="2"/><circle cx="23" cy="43" r="2"/><circle cx="33" cy="44" r="2"/></g>
+<path d="M22 10 q-3 -4 0 -8 M32 10 q-3 -4 0 -8" stroke="#9aa4ad" stroke-width="2" fill="none"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d2-oats-s1"><span><b>Этап 1.</b> Пакетик и молоко</span></label>
+<ol><li>Возьми 2 кружки (или банки). Высыпь в каждую по 1 пакетику каши.</li><li>Влей в каждую по <b>½ кружки</b> холодного молока и перемешай ложкой до дна, чтобы не было сухих комочков.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="14" y="4" width="36" height="56" rx="5" fill="#e8f3ee" stroke="#2f7d5b" stroke-width="2.5"/><line x1="14" y1="24" x2="50" y2="24" stroke="#2f7d5b" stroke-width="2.5"/>
+<rect x="18" y="10" width="3" height="10" rx="1" fill="#2f7d5b"/><rect x="18" y="30" width="3" height="14" rx="1" fill="#2f7d5b"/><path d="M36 12 l4 4 m0 -4 l-4 4 M38 10 v8" stroke="#6aa9d8" stroke-width="1.8"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d2-oats-s2"><span><b>Этап 2.</b> В холодильник</span></label>
+<ol><li>Накрой блюдцем или крышкой и поставь в холодильник.</li><li>Утром перемешай и ешь холодной. Хочется тёплой — 1 минута в микроволновке.</li></ol><p class="tip">💡 Густо — утром добавь 2–3 ст. л. молока или кефира. Жидко — в следующий раз чуть меньше молока. Хранится до 2 суток.</p></div></div></details><div class="navnext"><button data-go="d1">← День 1</button><button data-go="d3">День 3 →</button></div></section><section class="tab" id="tab-d3" hidden><h1>День 3 · среда 23.12</h1><div class="eat">
+<div class="meal"><div class="mt">☀️ Завтрак дома</div><div>Ленивая овсянка</div></div>
+<div class="meal"><div class="mt">🍽 Обед</div><div>Ты — на работе. Второй — дома: <b>макароны по-флотски</b> из миски в холодильнике (разогреть).</div></div>
+<div class="meal"><div class="mt">🍌 Перекус после работы</div><div>Крабовые палочки — 3 шт. + кефир</div></div>
+<div class="meal"><div class="mt">🌙 Ужин дома</div><div>Макароны по-флотски. Разогрей контейнер (микроволновка 2–3 мин, крышку приоткрыть или на сковороде с 2 ложками воды под крышкой 5 мин). Салат: <b>морковь с чесноком</b>.</div></div></div><div class="card restday"><svg class="ic" viewBox="0 0 64 64" width="80" height="80" aria-hidden="true"><rect x="6" y="34" width="52" height="14" rx="4" fill="#2f7d5b"/><rect x="10" y="26" width="16" height="10" rx="4" fill="#e8f3ee"/><path d="M8 48 v8 M56 48 v8" stroke="#22262a" stroke-width="3"/>
+<text x="44" y="22" font-size="14" fill="#2f7d5b" font-family="Arial" font-weight="bold">z</text><text x="52" y="12" font-size="10" fill="#2f7d5b" font-family="Arial" font-weight="bold">z</text></svg><div><b>Вечер отдыха.</b> Ничего не готовишь. 10 минут — салат из моркови с чесноком на 2 ужина и 4 бутерброда с сыром на утро. И <b>переложи пакет с 4 куриными филе из морозилки в холодильник</b> — на завтрашнее рагу.</div></div><h2>Что готовим</h2><div class="rtitle">▸ Салат из моркови на 2 ужина</div><div class="card recipe"><h3>Салат из моркови с чесноком и сметаной</h3><div class="tags"><span>Без готовки</span><span>10 минут</span><span>на 2 ужина для двоих</span></div><div class="meta">≈ 70 ккал на порцию · хранится 2 дня в холодильнике</div>
+<div class="ing"><b>Что достать из холодильника и шкафа</b> (отмечай, что приготовил):<ul class="chk"><li><label><input type="checkbox" data-k="d3-carrot-i0"><span>Морковь — 4 шт.</span></label></li><li><label><input type="checkbox" data-k="d3-carrot-i1"><span>Чеснок — 1 зубчик</span></label></li><li><label><input type="checkbox" data-k="d3-carrot-i2"><span>Сметана — 3 ст. л.</span></label></li><li><label><input type="checkbox" data-k="d3-carrot-i3"><span>Соль — 2 щепотки</span></label></li></ul></div>
+<div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M20 10 L44 10 L50 56 L14 56 Z" fill="#cfd6dc" stroke="#7b8790" stroke-width="2"/><rect x="26" y="4" width="12" height="8" rx="3" fill="#22262a"/>
+<g fill="#7b8790"><circle cx="26" cy="22" r="2"/><circle cx="34" cy="22" r="2"/><circle cx="25" cy="32" r="2"/><circle cx="33" cy="32" r="2"/><circle cx="40" cy="32" r="2"/><circle cx="24" cy="42" r="2"/><circle cx="32" cy="42" r="2"/><circle cx="40" cy="42" r="2"/></g>
+<path d="M52 50 q4 -6 8 0" stroke="#f29c38" stroke-width="3" fill="none"/><path d="M50 56 q5 -5 10 0" stroke="#f29c38" stroke-width="3" fill="none"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d3-carrot-s1"><span><b>Этап 1.</b> Натираем</span></label>
+<ol><li>Морковь почисти и натри на мелкой или средней тёрке в миску — так салат будет нежнее.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M6 32 H58 C58 46 46 56 32 56 C18 56 6 46 6 32 Z" fill="#fff" stroke="#9aa4ad" stroke-width="2"/>
+<path d="M12 32 q6 -14 14 -4 q4 -12 12 -2 q6 -10 14 6 z" fill="#9ccb6a"/><path d="M20 30 l6 -6 M34 30 l4 -8 M44 30 l2 -6" stroke="#f29c38" stroke-width="3" stroke-linecap="round"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d3-carrot-s2"><span><b>Этап 2.</b> Заправляем</span></label>
+<ol><li>Чеснок почисти и раздави ножом как можно мельче.</li><li>Добавь в морковь чеснок, 3 ст. л. сметаны и 2 щепотки соли, перемешай. Попробуй, при необходимости досоли.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="14" y="4" width="36" height="56" rx="5" fill="#e8f3ee" stroke="#2f7d5b" stroke-width="2.5"/><line x1="14" y1="24" x2="50" y2="24" stroke="#2f7d5b" stroke-width="2.5"/>
+<rect x="18" y="10" width="3" height="10" rx="1" fill="#2f7d5b"/><rect x="18" y="30" width="3" height="14" rx="1" fill="#2f7d5b"/><path d="M36 12 l4 4 m0 -4 l-4 4 M38 10 v8" stroke="#6aa9d8" stroke-width="1.8"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d3-carrot-s3"><span><b>Этап 3.</b> Храним</span></label>
+<ol><li>Накрой миску тарелкой и в холодильник — хранится 2 дня.</li><li>К ужину — по 3 большие ложки на человека. Ешь салат первым, пока греется ужин.</li></ol><p class="tip">💡 Хочется поострее — 2 зубчика чеснока. Сметану можно заменить 1 ст. л. масла.</p></div></div></div><div class="navnext"><button data-go="d2">← День 2</button><button data-go="d4">День 4 →</button></div></section><section class="tab" id="tab-d4" hidden><h1>День 4 · четверг 24.12</h1><div class="eat">
+<div class="meal"><div class="mt">☀️ Завтрак дома</div><div>2 бутерброда с сыром + варёное яйцо</div></div>
+<div class="meal"><div class="mt">🍽 Обед</div><div>Ты — на работе. Второй — дома: <b>макароны по-флотски</b> из миски в холодильнике (разогреть).</div></div>
+<div class="meal"><div class="mt">🍌 Перекус после работы</div><div>Кальмар — горсть + банан</div></div>
+<div class="meal"><div class="mt">🌙 Ужин дома</div><div>Макароны по-флотски. Разогрей контейнер (микроволновка 2–3 мин, крышку приоткрыть или на сковороде с 2 ложками воды под крышкой 5 мин). Салат: <b>морковь с чесноком</b>.</div></div></div><div class="note">Вечером: <b>готовка №3</b> — рагу на 2 дня (около 45 минут) и овсянка на утро. Курица должна была размораживаться в холодильнике со вчерашнего вечера.</div><h2>Что готовим</h2><div class="rtitle">▸ Рагу → 4 контейнера + миска</div><div class="card recipe"><h3>Рагу из курицы с картошкой и овощами</h3><div class="tags"><span>Мультиварка под давлением</span><span>около 45 минут</span><span>6 порций</span></div><div class="meta">≈ 340 ккал на порцию · ужины дней 5–6 на двоих + обеды второго дома · курицу достань из морозилки в холодильник вечером дня 3</div>
+<div class="ing"><b>Что достать из холодильника и шкафа</b> (отмечай, что приготовил):<ul class="chk"><li><label><input type="checkbox" data-k="d4-ragu-i0"><span>Куриное филе — 4 шт. (из морозилки, разморожено в холодильнике)</span></label></li><li><label><input type="checkbox" data-k="d4-ragu-i1"><span>Картошка — 8 средних шт.</span></label></li><li><label><input type="checkbox" data-k="d4-ragu-i2"><span>Замороженные овощи — 1 пачка</span></label></li><li><label><input type="checkbox" data-k="d4-ragu-i3"><span>Морковь — 2 шт.</span></label></li><li><label><input type="checkbox" data-k="d4-ragu-i4"><span>Лук — 1 шт.</span></label></li><li><label><input type="checkbox" data-k="d4-ragu-i5"><span>Чеснок — 2 зубчика</span></label></li><li><label><input type="checkbox" data-k="d4-ragu-i6"><span>Томатная паста — 1 ст. л.</span></label></li><li><label><input type="checkbox" data-k="d4-ragu-i7"><span>Сметана — 2 ст. л.</span></label></li><li><label><input type="checkbox" data-k="d4-ragu-i8"><span>Вода — 1 кружка горячей из чайника (не меньше!)</span></label></li><li><label><input type="checkbox" data-k="d4-ragu-i9"><span>Подсолнечное масло — 1 ст. л.</span></label></li><li><label><input type="checkbox" data-k="d4-ragu-i10"><span>Соль — 2 ч. л. без горки, перец, паприка, лавровый лист — 1 шт.</span></label></li></ul></div>
+<div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="6" y="34" width="52" height="20" rx="4" fill="#d9b68c"/><rect x="10" y="38" width="44" height="12" rx="2" fill="#e8cba5"/>
+<path d="M14 30 L46 14 L50 18 L20 34 Z" fill="#cfd6dc" stroke="#7b8790" stroke-width="1.5"/><rect x="46" y="10" width="12" height="7" rx="2" transform="rotate(-27 52 13)" fill="#22262a"/>
+<circle cx="24" cy="44" r="4" fill="#f29c38"/><circle cx="34" cy="44" r="4" fill="#f29c38"/><rect x="40" y="40" width="10" height="8" rx="2" fill="#f4d9c6"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d4-ragu-s1"><span><b>Этап 1.</b> Нарезка</span></label>
+<ol><li>Филе — кусочками с грецкий орех, посыпь 2 щепотками соли. Вымой руки, нож и доску.</li><li>Картошку почисти и нарежь кубиками <b>2–3 см</b> (не мельче — под давлением мелкая развалится). Сложи в миску с холодной водой.</li><li>Морковь — кружочками толщиной с монету, лук — полукольцами, чеснок раздави ножом.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="10" y="26" width="44" height="30" rx="8" fill="#b9c1c7"/><rect x="18" y="34" width="20" height="14" rx="2" fill="#22262a"/><text x="28" y="45" font-size="9" fill="#ff4d3d" text-anchor="middle" font-family="monospace">ЖАР</text>
+<ellipse cx="32" cy="26" rx="22" ry="5" fill="#3a4148"/><ellipse cx="32" cy="25" rx="17" ry="3" fill="#f29c38"/>
+<g transform="rotate(-35 14 20)"><path d="M6 14 h30 q2 0 2 3 v3 h-34 v-3 q0 -3 2 -3z" fill="#22262a"/></g>
+<path d="M40 14 q-3 -5 0 -9 M48 16 q-3 -5 0 -9" stroke="#9aa4ad" stroke-width="2" fill="none"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d4-ragu-s2"><span><b>Этап 2.</b> Жарка</span></label>
+<ol><li>Режим <b>«Жарка»</b>, «Старт», крышка открыта. 1 ст. л. масла, через 2–3 минуты — курица, 6 минут, помешивая.</li><li>Добавь лук и морковь — ещё 5 минут.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M14 26 q18 -12 36 0 v22 q0 8 -8 8 h-20 q-8 0 -8 -8 z" fill="#6aa9d8"/><path d="M50 32 l10 -6" stroke="#6aa9d8" stroke-width="5" stroke-linecap="round"/>
+<rect x="24" y="14" width="16" height="6" rx="3" fill="#22262a"/><path d="M58 18 q-3 -4 0 -8 M54 16 q-3 -4 0 -8" stroke="#9aa4ad" stroke-width="2" fill="none"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d4-ragu-s3"><span><b>Этап 3.</b> Соус и слои</span></label>
+<ol><li>Нажми <b>«Отмена»</b>.</li><li>В кружке горячей воды размешай 1 ст. л. томатной пасты и 2 ст. л. сметаны. Вылей в чашу и <b>поскреби дно</b> — прилипшее под давлением даёт ошибку перегрева.</li><li>Слей воду с картошки, высыпь её в чашу. Сверху — пачку замороженных овощей. Соль, перец, паприка, лавровый лист, чеснок. Не перемешивай.</li><li>Проверь, что не выше отметки MAX. Протри верхний край чаши.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="10" y="26" width="44" height="30" rx="8" fill="#b9c1c7"/><rect x="18" y="34" width="20" height="14" rx="2" fill="#22262a"/><text x="28" y="45" font-size="9" fill="#ff4d3d" text-anchor="middle" font-family="monospace">5:00</text>
+<path d="M8 26 q24 -22 48 0 z" fill="#22262a"/><rect x="38" y="10" width="6" height="7" rx="2" fill="#e04b3a"/><rect x="26" y="12" width="12" height="4" rx="2" fill="#5d6870"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d4-ragu-s4"><span><b>Этап 4.</b> Под давлением</span></label>
+<ol><li>Крышка до щелчка, клапан — <b>«Закрыто»</b>.</li><li>Режим <b>«Тушение»</b>, <b>5 минут</b>, «Старт». Давление набирается 10–15 минут — картошка уже тушится, поэтому на таймере мало.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M4 50 q28 -30 56 0 z" fill="#22262a"/><g transform="rotate(30 32 30)"><rect x="26" y="24" width="12" height="16" rx="3" fill="#e04b3a"/></g>
+<path d="M30 20 q-6 -6 0 -12 q6 -6 0 -6 M38 20 q6 -8 2 -14 M24 22 q-8 -4 -8 -12" stroke="#9aa4ad" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M50 6 l8 14 h-16 z" fill="#f29c38"/><text x="50" y="18" font-size="9" fill="#fff" text-anchor="middle" font-family="Arial" font-weight="bold">!</text>
+<text x="32" y="63" font-size="8" fill="#22262a" text-anchor="middle" font-family="Arial" font-weight="bold">ОТКРЫТО</text></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d4-ragu-s5"><span><b>Этап 5.</b> Быстрый сброс давления</span></label>
+<ol><li>Сразу после сигнала поверни клапан ложкой в «Открыто», рукой сбоку. Пар идёт 1–2 минуты.</li><li>Поплавок опустился — открой крышку от себя. Быстрый сброс нужен, чтобы картошка не переварилась.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><circle cx="32" cy="36" r="22" fill="#fff" stroke="#2f7d5b" stroke-width="3"/><rect x="28" y="6" width="8" height="6" rx="2" fill="#2f7d5b"/>
+<path d="M32 36 L32 20 M32 36 L42 42" stroke="#22262a" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="36" r="3" fill="#e04b3a"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d4-ragu-s6"><span><b>Этап 6.</b> Проверка</span></label>
+<ol><li>Проткни кусок картошки вилкой: входит легко — готово.</li><li>Твёрдая — закрой, клапан «Закрыто», «Тушение» ещё 2 минуты, снова быстрый сброс.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><g fill="#e8f3ee" stroke="#2f7d5b" stroke-width="2"><rect x="8" y="8" width="22" height="18" rx="3"/><rect x="34" y="8" width="22" height="18" rx="3"/><rect x="8" y="30" width="22" height="18" rx="3"/><rect x="34" y="30" width="22" height="18" rx="3"/></g>
+<g fill="#c98a3a"><rect x="12" y="13" width="14" height="8" rx="2"/><rect x="38" y="13" width="14" height="8" rx="2"/><rect x="12" y="35" width="14" height="8" rx="2"/><rect x="38" y="35" width="14" height="8" rx="2"/></g>
+<text x="32" y="61" font-size="9" fill="#2f7d5b" text-anchor="middle" font-family="Arial" font-weight="bold">× 4</text></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d4-ragu-s7"><span><b>Этап 7.</b> Раскладываем</span></label>
+<ol><li>Достань лавровый лист, аккуратно перемешай снизу вверх.</li><li>Раздели на 6 порций вместе с соусом: по кругу по ложке в 4 контейнера и миску (в миску — двойную порцию).</li><li><b>4 контейнера</b> — ужины на двоих на 2 дня. <b>2 порции</b> — в миску с крышкой (или накрой тарелкой): это обеды второго человека дома на 2 дня.</li><li>Остуди 20 минут, закрой, в холодильник.</li></ol><p class="tip">💡 Слишком жидко — «Жарка» с открытой крышкой на 5 минут, аккуратно помешивая.</p></div></div></div><div class="rtitle">▸ Овсянка на завтра</div><details class="card recipe"><summary><h3>Ленивая овсянка из пакетика (без варки)</h3><div class="tags"><span>Без готовки</span><span>2 минуты вечером</span><span>2 порции</span></div><span class="more">Показать рецепт ▾</span></summary><div class="meta">≈ 250 ккал на порцию · каша «Быстров» уже с ягодами и сладкая — ничего добавлять не нужно</div>
+<div class="ing"><b>Что достать из холодильника и шкафа</b> (отмечай, что приготовил):<ul class="chk"><li><label><input type="checkbox" data-k="d4-oats-i0"><span>Каша «Быстров» без варки — 2 пакетика (по 1 на человека)</span></label></li><li><label><input type="checkbox" data-k="d4-oats-i1"><span>Молоко — 1 кружка (по ½ кружки на пакетик)</span></label></li></ul></div>
+<div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="12" y="16" width="32" height="38" rx="5" fill="#f5f0e6" stroke="#2f7d5b" stroke-width="2.5"/><path d="M44 24 h6 a6 6 0 0 1 0 14 h-6" stroke="#2f7d5b" stroke-width="2.5" fill="none"/>
+<rect x="15" y="26" width="26" height="25" rx="3" fill="#e8d8b8"/><g fill="#c9a56a"><circle cx="20" cy="32" r="2"/><circle cx="27" cy="36" r="2"/><circle cx="34" cy="31" r="2"/><circle cx="23" cy="43" r="2"/><circle cx="33" cy="44" r="2"/></g>
+<path d="M22 10 q-3 -4 0 -8 M32 10 q-3 -4 0 -8" stroke="#9aa4ad" stroke-width="2" fill="none"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d4-oats-s1"><span><b>Этап 1.</b> Пакетик и молоко</span></label>
+<ol><li>Возьми 2 кружки (или банки). Высыпь в каждую по 1 пакетику каши.</li><li>Влей в каждую по <b>½ кружки</b> холодного молока и перемешай ложкой до дна, чтобы не было сухих комочков.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="14" y="4" width="36" height="56" rx="5" fill="#e8f3ee" stroke="#2f7d5b" stroke-width="2.5"/><line x1="14" y1="24" x2="50" y2="24" stroke="#2f7d5b" stroke-width="2.5"/>
+<rect x="18" y="10" width="3" height="10" rx="1" fill="#2f7d5b"/><rect x="18" y="30" width="3" height="14" rx="1" fill="#2f7d5b"/><path d="M36 12 l4 4 m0 -4 l-4 4 M38 10 v8" stroke="#6aa9d8" stroke-width="1.8"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d4-oats-s2"><span><b>Этап 2.</b> В холодильник</span></label>
+<ol><li>Накрой блюдцем или крышкой и поставь в холодильник.</li><li>Утром перемешай и ешь холодной. Хочется тёплой — 1 минута в микроволновке.</li></ol><p class="tip">💡 Густо — утром добавь 2–3 ст. л. молока или кефира. Жидко — в следующий раз чуть меньше молока. Хранится до 2 суток.</p></div></div></details><div class="navnext"><button data-go="d3">← День 3</button><button data-go="d5">День 5 →</button></div></section><section class="tab" id="tab-d5" hidden><h1>День 5 · пятница 25.12</h1><div class="eat">
+<div class="meal"><div class="mt">☀️ Завтрак дома</div><div>Ленивая овсянка</div></div>
+<div class="meal"><div class="mt">🍽 Обед</div><div>Ты — на работе. Второй — дома: <b>рагу</b> из миски в холодильнике (разогреть).</div></div>
+<div class="meal"><div class="mt">🍌 Перекус после работы</div><div>Мясные чипсы — горсть + 2 мандарина</div></div>
+<div class="meal"><div class="mt">🌙 Ужин дома</div><div>Рагу. Разогрей контейнер (микроволновка 2–3 мин, крышку приоткрыть или на сковороде с 2 ложками воды под крышкой 5 мин). Салат: <b>свёкла с чесноком</b>.</div></div></div><div class="note">Вечером: 20 минут — творог на утро, яйца на перекус и салат из свёклы на 2 дня. <b>Переложи бёдра из морозилки в холодильник</b> — на завтрашний плов.</div><h2>Что готовим</h2><div class="rtitle">▸ Творог с бананом на завтра</div><div class="card recipe"><h3>Творог с бананом и сметаной</h3><div class="tags"><span>Без готовки</span><span>5 минут</span><span>2 порции</span></div><div class="meta">≈ 260 ккал на порцию · завтрак на день 6</div>
+<div class="ing"><b>Что достать из холодильника и шкафа</b> (отмечай, что приготовил):<ul class="chk"><li><label><input type="checkbox" data-k="d5-tvorog-i0"><span>Творог «Вкуснотеево» 5% — 2 пачки по 180 г</span></label></li><li><label><input type="checkbox" data-k="d5-tvorog-i1"><span>Банан — 1 шт.</span></label></li><li><label><input type="checkbox" data-k="d5-tvorog-i2"><span>Сметана — 2 ст. л.</span></label></li><li><label><input type="checkbox" data-k="d5-tvorog-i3"><span>Мёд или сахар — по желанию (с бананом обычно не нужно)</span></label></li></ul></div>
+<div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M6 30 H58 C58 46 46 56 32 56 C18 56 6 46 6 30 Z" fill="#2f7d5b"/><ellipse cx="32" cy="30" rx="26" ry="6" fill="#3e9a72"/><ellipse cx="32" cy="29" rx="20" ry="4" fill="#f5f0e6"/>
+<path d="M40 8 L30 30" stroke="#a0763d" stroke-width="4" stroke-linecap="round"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d5-tvorog-s1"><span><b>Этап 1.</b> Смешиваем</span></label>
+<ol><li>Раздели творог пополам по двум мискам или контейнерам.</li><li>Банан почисти и нарежь кружочками, половину — в каждую порцию.</li><li>Положи в каждую по 1 ст. л. сметаны, перемешай. Сладости банана обычно хватает.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="14" y="4" width="36" height="56" rx="5" fill="#e8f3ee" stroke="#2f7d5b" stroke-width="2.5"/><line x1="14" y1="24" x2="50" y2="24" stroke="#2f7d5b" stroke-width="2.5"/>
+<rect x="18" y="10" width="3" height="10" rx="1" fill="#2f7d5b"/><rect x="18" y="30" width="3" height="14" rx="1" fill="#2f7d5b"/><path d="M36 12 l4 4 m0 -4 l-4 4 M38 10 v8" stroke="#6aa9d8" stroke-width="1.8"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d5-tvorog-s2"><span><b>Этап 2.</b> В холодильник</span></label>
+<ol><li>Накрой и поставь в холодильник. Утром просто ешь.</li></ol><p class="tip">💡 Банан за ночь может чуть потемнеть — на вкус не влияет. Можно нарезать его утром, это 30 секунд.</p></div></div></div><div class="rtitle">▸ Яйца на перекус</div><div class="card recipe"><h3>Варёные яйца на перекус</h3><div class="tags"><span>Кастрюля</span><span>15 минут</span><span>4 шт.</span></div><div class="meta">перекус на дни 6 и 7</div>
+<div class="ing"><b>Что достать из холодильника и шкафа</b> (отмечай, что приготовил):<ul class="chk"><li><label><input type="checkbox" data-k="d5-eggs-i0"><span>Яйца — 4 шт.</span></label></li></ul></div>
+<div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M18 10 q-4 6 0 10 M30 6 q-4 6 0 10 M42 10 q-4 6 0 10" stroke="#9aa4ad" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="10" y="24" width="44" height="26" rx="4" fill="#7b8790"/><rect x="6" y="22" width="52" height="5" rx="2" fill="#5d6870"/><rect x="2" y="28" width="8" height="4" rx="2" fill="#22262a"/><rect x="54" y="28" width="8" height="4" rx="2" fill="#22262a"/>
+<path d="M18 56 q3 -6 6 0 q3 -6 6 0 q3 -6 6 0 q3 -6 6 0 q3 -6 6 0" fill="#f29c38"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d5-eggs-s1"><span><b>Этап 1.</b> Варим</span></label>
+<ol><li>Положи 4 яйца в маленькую кастрюлю и залей холодной водой так, чтобы она покрывала их на палец.</li><li>Поставь на сильный огонь. Когда закипит — убавь до среднего и вари <b>10 минут</b>.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M32 6 C46 6 52 30 52 40 C52 52 42 58 32 58 C22 58 12 52 12 40 C12 30 18 6 32 6 Z" fill="#fdf6e9" stroke="#c9a56a" stroke-width="2"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d5-eggs-s2"><span><b>Этап 2.</b> Остужаем</span></label>
+<ol><li>Слей кипяток и залей яйца холодной водой на 5 минут — так легче чистятся.</li><li>Убери в холодильник прямо в скорлупе. Хранятся до 5 дней.</li></ol></div></div></div><div class="rtitle">▸ Салат из свёклы на 2 ужина (дни 5–6)</div><details class="card recipe"><summary><h3>Салат из свёклы с чесноком и сметаной</h3><div class="tags"><span>Без готовки</span><span>5 минут</span><span>на 2 ужина для двоих</span></div><span class="more">Показать рецепт ▾</span></summary><div class="meta">≈ 80 ккал на порцию · свёкла уже сварена в пачке — только натереть</div>
+<div class="ing"><b>Что достать из холодильника и шкафа</b> (отмечай, что приготовил):<ul class="chk"><li><label><input type="checkbox" data-k="d5-beet-i0"><span>Свёкла варёная — 1 пачка (500 г)</span></label></li><li><label><input type="checkbox" data-k="d5-beet-i1"><span>Чеснок — 1 зубчик</span></label></li><li><label><input type="checkbox" data-k="d5-beet-i2"><span>Сметана — 2 ст. л.</span></label></li><li><label><input type="checkbox" data-k="d5-beet-i3"><span>Соль — 2 щепотки</span></label></li></ul></div>
+<div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M20 10 L44 10 L50 56 L14 56 Z" fill="#cfd6dc" stroke="#7b8790" stroke-width="2"/><rect x="26" y="4" width="12" height="8" rx="3" fill="#22262a"/>
+<g fill="#7b8790"><circle cx="26" cy="22" r="2"/><circle cx="34" cy="22" r="2"/><circle cx="25" cy="32" r="2"/><circle cx="33" cy="32" r="2"/><circle cx="40" cy="32" r="2"/><circle cx="24" cy="42" r="2"/><circle cx="32" cy="42" r="2"/><circle cx="40" cy="42" r="2"/></g>
+<path d="M52 50 q4 -6 8 0" stroke="#f29c38" stroke-width="3" fill="none"/><path d="M50 56 q5 -5 10 0" stroke="#f29c38" stroke-width="3" fill="none"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d5-beet-s1"><span><b>Этап 1.</b> Натираем</span></label>
+<ol><li>Открой пачку над раковиной и слей сок — он ярко красит.</li><li>Натри свёклу на крупной тёрке в миску.</li></ol><p class="tip">💡 Свёкла красит руки и доску. Можно надеть на руку пакет, а доску и тёрку сразу помыть.</p></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M6 30 H58 C58 46 46 56 32 56 C18 56 6 46 6 30 Z" fill="#2f7d5b"/><ellipse cx="32" cy="30" rx="26" ry="6" fill="#3e9a72"/><ellipse cx="32" cy="29" rx="20" ry="4" fill="#f5f0e6"/>
+<path d="M40 8 L30 30" stroke="#a0763d" stroke-width="4" stroke-linecap="round"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d5-beet-s2"><span><b>Этап 2.</b> Заправляем</span></label>
+<ol><li>Чеснок почисти и раздави ножом как можно мельче (или натри на мелкой тёрке).</li><li>Добавь в свёклу чеснок, 2 ст. л. сметаны и 2 щепотки соли. Перемешай.</li><li>Попробуй: пресно — щепотка соли.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="14" y="4" width="36" height="56" rx="5" fill="#e8f3ee" stroke="#2f7d5b" stroke-width="2.5"/><line x1="14" y1="24" x2="50" y2="24" stroke="#2f7d5b" stroke-width="2.5"/>
+<rect x="18" y="10" width="3" height="10" rx="1" fill="#2f7d5b"/><rect x="18" y="30" width="3" height="14" rx="1" fill="#2f7d5b"/><path d="M36 12 l4 4 m0 -4 l-4 4 M38 10 v8" stroke="#6aa9d8" stroke-width="1.8"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d5-beet-s3"><span><b>Этап 3.</b> Храним</span></label>
+<ol><li>Накрой миску тарелкой или крышкой и в холодильник — хранится 2 дня.</li><li>К ужину — по 3 большие ложки на человека.</li></ol></div></div></details><div class="navnext"><button data-go="d4">← День 4</button><button data-go="d6">День 6 →</button></div></section><section class="tab" id="tab-d6" hidden><h1>День 6 · суббота 26.12</h1><div class="eat">
+<div class="meal"><div class="mt">☀️ Завтрак дома</div><div>Творог с бананом</div></div>
+<div class="meal"><div class="mt">🍽 Обед</div><div>Выходной — <b>оба дома</b>. Второй: <b>рагу</b> из миски (разогреть). Ты: <b>гречка с яйцами</b> — свари днём, рецепт ниже.</div></div>
+<div class="meal"><div class="mt">🍌 Перекус днём</div><div>Варёное яйцо + банан</div></div>
+<div class="meal"><div class="mt">🌙 Ужин дома</div><div>Рагу (последние контейнеры). Разогрей контейнер (микроволновка 2–3 мин, крышку приоткрыть или на сковороде с 2 ложками воды под крышкой 5 мин). Салат: <b>свёкла с чесноком</b>.</div></div></div><div class="note">Днём: свари себе обед — гречку с яйцами (20 минут, рецепт ниже). Вечером: <b>готовка №4</b> — ленивый плов (около 50 минут) и овсянка на утро.</div><h2>Что готовим</h2><div class="rtitle">▸ Твой обед в субботу</div><div class="card recipe"><h3>Гречка с варёными яйцами</h3><div class="tags"><span>Кастрюля</span><span>20 минут, днём</span><span>1 порция</span></div><div class="meta">≈ 450 ккал · рагу из миски хватает только второму, поэтому тебе — отдельно</div>
+<div class="ing"><b>Что достать из холодильника и шкафа</b> (отмечай, что приготовил):<ul class="chk"><li><label><input type="checkbox" data-k="d6-lunch-i0"><span>Гречка Увелка — 1 пакетик</span></label></li><li><label><input type="checkbox" data-k="d6-lunch-i1"><span>Яйца — 2 шт.</span></label></li><li><label><input type="checkbox" data-k="d6-lunch-i2"><span>Соль — 1 ч. л. в воду</span></label></li><li><label><input type="checkbox" data-k="d6-lunch-i3"><span>Соус: сметана — 3 ст. л., чеснок — 1 зубчик</span></label></li></ul></div>
+<div class="stage"><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d6-lunch-s1"><span><b>Этап 1.</b> Варим всё в одной кастрюле</span></label>
+<ol><li>Налей в кастрюлю воды на ¾, поставь на <b>сильный огонь</b> под крышкой.</li><li>Вода закипела — посоли (1 ч. л.), опусти пакетик гречки. Яйца аккуратно опусти столовой ложкой туда же.</li><li>Огонь средний. Через <b>10 минут</b> достань яйца ложкой и залей холодной водой. Гречку вари ещё 5–10 минут, как на коробке.</li></ol></div></div><div class="stage"><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d6-lunch-s2"><span><b>Этап 2.</b> На тарелку</span></label>
+<ol><li>Достань пакетик вилкой, дай стечь воде, разрежь и высыпь гречку в тарелку.</li><li>Соус: в кружке смешай 3 ст. л. сметаны, раздавленный зубчик чеснока, щепотку соли и 2 ст. л. горячей воды из кастрюли. Полей гречку и перемешай.</li><li>Почисти яйца, разрежь пополам и положи сверху.</li></ol></div></div></div><div class="rtitle">▸ Ленивый плов → 4 контейнера</div><div class="card recipe"><h3>Ленивый плов с курицей</h3><div class="tags"><span>Мультиварка под давлением + кастрюля</span><span>около 50 минут</span><span>4 порции</span></div><div class="meta">≈ 520 ккал на порцию · обед второго и ужин дня 7 · бёдра достань из морозилки в холодильник вечером дня 5 · мясо в мультиварке, рис в пакетиках — не разварится и не пригорит</div>
+<div class="ing"><b>Что достать из холодильника и шкафа</b> (отмечай, что приготовил):<ul class="chk"><li><label><input type="checkbox" data-k="d6-plov-i0"><span>Рис Увелка пропаренный в пакетиках — 3 пакетика (2 останутся на следующую неделю)</span></label></li><li><label><input type="checkbox" data-k="d6-plov-i1"><span>Куриное бедро — вся упаковка (около 1 кг, 4–5 бёдер, разморожено в холодильнике)</span></label></li><li><label><input type="checkbox" data-k="d6-plov-i2"><span>Морковь — 3 шт.</span></label></li><li><label><input type="checkbox" data-k="d6-plov-i3"><span>Лук — 2 шт.</span></label></li><li><label><input type="checkbox" data-k="d6-plov-i4"><span>Чеснок — 6 зубчиков</span></label></li><li><label><input type="checkbox" data-k="d6-plov-i5"><span>Подсолнечное масло — 2 ст. л.</span></label></li><li><label><input type="checkbox" data-k="d6-plov-i6"><span>Вода — ½ кружки горячей</span></label></li><li><label><input type="checkbox" data-k="d6-plov-i7"><span>Соль — 1 ч. л. в мясо + 1 ч. л. в воду для риса</span></label></li><li><label><input type="checkbox" data-k="d6-plov-i8"><span>Зира — 1 ч. л., куркума — ½ ч. л. (или 1 ст. л. приправы для плова)</span></label></li></ul></div>
+<div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="6" y="34" width="52" height="20" rx="4" fill="#d9b68c"/><rect x="10" y="38" width="44" height="12" rx="2" fill="#e8cba5"/>
+<path d="M14 30 L46 14 L50 18 L20 34 Z" fill="#cfd6dc" stroke="#7b8790" stroke-width="1.5"/><rect x="46" y="10" width="12" height="7" rx="2" transform="rotate(-27 52 13)" fill="#22262a"/>
+<circle cx="24" cy="44" r="4" fill="#f29c38"/><circle cx="34" cy="44" r="4" fill="#f29c38"/><rect x="40" y="40" width="10" height="8" rx="2" fill="#f4d9c6"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d6-plov-s1"><span><b>Этап 1.</b> Мясо с кости</span></label>
+<ol><li>Сними с бёдер кожу: подцепи край и потяни.</li><li>Нащупай кость, сделай ножом разрез вдоль неё и подрезай мясо вокруг. Нарежь кусками с грецкий орех.</li><li><i>Не получается — оставь бёдра целыми, тогда на этапе «Под давлением» ставь 8 минут.</i> Вымой руки, нож и доску.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="6" y="34" width="52" height="20" rx="4" fill="#d9b68c"/><rect x="10" y="38" width="44" height="12" rx="2" fill="#e8cba5"/>
+<path d="M14 30 L46 14 L50 18 L20 34 Z" fill="#cfd6dc" stroke="#7b8790" stroke-width="1.5"/><rect x="46" y="10" width="12" height="7" rx="2" transform="rotate(-27 52 13)" fill="#22262a"/>
+<circle cx="24" cy="44" r="4" fill="#f29c38"/><circle cx="34" cy="44" r="4" fill="#f29c38"/><rect x="40" y="40" width="10" height="8" rx="2" fill="#f4d9c6"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d6-plov-s2"><span><b>Этап 2.</b> Овощи</span></label>
+<ol><li>Морковь — длинной соломкой толщиной со спичку: сначала вдоль на пластины, потом на полоски.</li><li>Лук — полукольцами. Чеснок почисти, зубчики оставь целыми.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="10" y="26" width="44" height="30" rx="8" fill="#b9c1c7"/><rect x="18" y="34" width="20" height="14" rx="2" fill="#22262a"/><text x="28" y="45" font-size="9" fill="#ff4d3d" text-anchor="middle" font-family="monospace">ЖАР</text>
+<ellipse cx="32" cy="26" rx="22" ry="5" fill="#3a4148"/><ellipse cx="32" cy="25" rx="17" ry="3" fill="#f29c38"/>
+<g transform="rotate(-35 14 20)"><path d="M6 14 h30 q2 0 2 3 v3 h-34 v-3 q0 -3 2 -3z" fill="#22262a"/></g>
+<path d="M40 14 q-3 -5 0 -9 M48 16 q-3 -5 0 -9" stroke="#9aa4ad" stroke-width="2" fill="none"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d6-plov-s3"><span><b>Этап 3.</b> Жарка</span></label>
+<ol><li>Режим <b>«Жарка»</b>, «Старт», крышка открыта. 2 ст. л. масла, через 2–3 минуты — мясо, 8 минут до золотистого цвета.</li><li>Добавь лук — 5 минут, затем морковь — ещё 5 минут.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M18 10 q-4 6 0 10 M30 6 q-4 6 0 10 M42 10 q-4 6 0 10" stroke="#9aa4ad" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="10" y="24" width="44" height="26" rx="4" fill="#7b8790"/><rect x="6" y="22" width="52" height="5" rx="2" fill="#5d6870"/><rect x="2" y="28" width="8" height="4" rx="2" fill="#22262a"/><rect x="54" y="28" width="8" height="4" rx="2" fill="#22262a"/>
+<path d="M18 56 q3 -6 6 0 q3 -6 6 0 q3 -6 6 0 q3 -6 6 0 q3 -6 6 0" fill="#f29c38"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d6-plov-s4"><span><b>Этап 4.</b> Вода для риса</span></label>
+<ol><li>Пока жарится морковь — налей в большую кастрюлю воды на ¾ и поставь на <b>сильный огонь</b> под крышкой.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="10" y="26" width="44" height="30" rx="8" fill="#b9c1c7"/><rect x="18" y="34" width="20" height="14" rx="2" fill="#22262a"/><text x="28" y="45" font-size="9" fill="#ff4d3d" text-anchor="middle" font-family="monospace">5:00</text>
+<path d="M8 26 q24 -22 48 0 z" fill="#22262a"/><rect x="38" y="10" width="6" height="7" rx="2" fill="#e04b3a"/><rect x="26" y="12" width="12" height="4" rx="2" fill="#5d6870"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d6-plov-s5"><span><b>Этап 5.</b> Специи и давление</span></label>
+<ol><li>Посыпь мясо солью (1 ч. л.), зирой и куркумой, брось зубчики чеснока, перемешай. Нажми <b>«Отмена»</b>.</li><li>Влей ½ кружки горячей воды, поскреби дно. Протри край чаши.</li><li>Крышка до щелчка, клапан <b>«Закрыто»</b>, режим <b>«Тушение»</b>, <b>5 минут</b>, «Старт».</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M18 18 q-4 -8 6 -10 h16 q10 2 6 10 l2 32 q0 6 -6 6 h-20 q-6 0 -6 -6 z" fill="#f5f0e6" stroke="#7b8790" stroke-width="2"/>
+<g fill="#8a5a2b"><circle cx="24" cy="30" r="2"/><circle cx="31" cy="27" r="2"/><circle cx="38" cy="31" r="2"/><circle cx="27" cy="38" r="2"/><circle cx="35" cy="40" r="2"/><circle cx="25" cy="47" r="2"/><circle cx="33" cy="48" r="2"/><circle cx="40" cy="45" r="2"/></g>
+<path d="M30 8 q2 -6 6 -2" stroke="#7b8790" stroke-width="2" fill="none"/><path d="M50 14 l8 -8 M54 20 l8 -6" stroke="#22262a" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d6-plov-s6"><span><b>Этап 6.</b> Рис в кастрюлю</span></label>
+<ol><li>Вода закипела? Посоли (1 ч. л.), опусти 3 пакетика, чтобы были под водой.</li><li>Огонь средний, крышка со щелью. Время — как на коробке, обычно <b>20 минут</b>. Засеки на телефоне.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M4 50 q28 -30 56 0 z" fill="#22262a"/><g transform="rotate(30 32 30)"><rect x="26" y="24" width="12" height="16" rx="3" fill="#e04b3a"/></g>
+<path d="M30 20 q-6 -6 0 -12 q6 -6 0 -6 M38 20 q6 -8 2 -14 M24 22 q-8 -4 -8 -12" stroke="#9aa4ad" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M50 6 l8 14 h-16 z" fill="#f29c38"/><text x="50" y="18" font-size="9" fill="#fff" text-anchor="middle" font-family="Arial" font-weight="bold">!</text>
+<text x="32" y="63" font-size="8" fill="#22262a" text-anchor="middle" font-family="Arial" font-weight="bold">ОТКРЫТО</text></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d6-plov-s7"><span><b>Этап 7.</b> Сброс давления</span></label>
+<ol><li>После сигнала мультиварки подожди <b>5 минут</b>, потом поверни клапан ложкой в «Открыто», рукой сбоку.</li><li>Поплавок опустился — открой крышку от себя.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M6 30 H58 C58 46 46 56 32 56 C18 56 6 46 6 30 Z" fill="#b9c1c7"/><ellipse cx="32" cy="30" rx="26" ry="6" fill="#d9b68c"/>
+<path d="M44 4 L32 32" stroke="#a0763d" stroke-width="5" stroke-linecap="round"/><path d="M18 26 a10 4 0 1 0 20 0" stroke="#fff" stroke-width="2" fill="none"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d6-plov-s8"><span><b>Этап 8.</b> Смешиваем и доводим</span></label>
+<ol><li>Пакетики риса достань вилкой, дай стечь воде, разрежь ножницами и высыпь рис к мясу.</li><li>Аккуратно перемешай снизу вверх, чтобы рис пропитался жёлтым соком.</li><li>Закрой крышку, клапан <b>«Открыто»</b>, включи <b>«Подогрев»</b> на 10 минут — рис впитает вкус плова.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><g fill="#e8f3ee" stroke="#2f7d5b" stroke-width="2"><rect x="8" y="8" width="22" height="18" rx="3"/><rect x="34" y="8" width="22" height="18" rx="3"/><rect x="8" y="30" width="22" height="18" rx="3"/><rect x="34" y="30" width="22" height="18" rx="3"/></g>
+<g fill="#c98a3a"><rect x="12" y="13" width="14" height="8" rx="2"/><rect x="38" y="13" width="14" height="8" rx="2"/><rect x="12" y="35" width="14" height="8" rx="2"/><rect x="38" y="35" width="14" height="8" rx="2"/></g>
+<text x="32" y="61" font-size="9" fill="#2f7d5b" text-anchor="middle" font-family="Arial" font-weight="bold">× 4</text></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d6-plov-s9"><span><b>Этап 9.</b> Раскладываем</span></label>
+<ol><li>В 4 контейнера: 2 — обед дня 7 на двоих, 2 — ужин дня 7 на двоих.</li></ol><p class="tip">💡 Суховато — перед подогревом влей ¼ кружки горячей воды. Хочется ярче — 1,5 ч. л. зиры или готовая приправа для плова.</p></div></div></div><div class="rtitle">▸ Овсянка на завтра</div><details class="card recipe"><summary><h3>Ленивая овсянка из пакетика (без варки)</h3><div class="tags"><span>Без готовки</span><span>2 минуты вечером</span><span>2 порции</span></div><span class="more">Показать рецепт ▾</span></summary><div class="meta">≈ 250 ккал на порцию · каша «Быстров» уже с ягодами и сладкая — ничего добавлять не нужно</div>
+<div class="ing"><b>Что достать из холодильника и шкафа</b> (отмечай, что приготовил):<ul class="chk"><li><label><input type="checkbox" data-k="d6-oats-i0"><span>Каша «Быстров» без варки — 2 пакетика (по 1 на человека)</span></label></li><li><label><input type="checkbox" data-k="d6-oats-i1"><span>Молоко — 1 кружка (по ½ кружки на пакетик)</span></label></li></ul></div>
+<div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="12" y="16" width="32" height="38" rx="5" fill="#f5f0e6" stroke="#2f7d5b" stroke-width="2.5"/><path d="M44 24 h6 a6 6 0 0 1 0 14 h-6" stroke="#2f7d5b" stroke-width="2.5" fill="none"/>
+<rect x="15" y="26" width="26" height="25" rx="3" fill="#e8d8b8"/><g fill="#c9a56a"><circle cx="20" cy="32" r="2"/><circle cx="27" cy="36" r="2"/><circle cx="34" cy="31" r="2"/><circle cx="23" cy="43" r="2"/><circle cx="33" cy="44" r="2"/></g>
+<path d="M22 10 q-3 -4 0 -8 M32 10 q-3 -4 0 -8" stroke="#9aa4ad" stroke-width="2" fill="none"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d6-oats-s1"><span><b>Этап 1.</b> Пакетик и молоко</span></label>
+<ol><li>Возьми 2 кружки (или банки). Высыпь в каждую по 1 пакетику каши.</li><li>Влей в каждую по <b>½ кружки</b> холодного молока и перемешай ложкой до дна, чтобы не было сухих комочков.</li></ol></div></div><div class="stage"><div class="pic"><svg class="ic" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="14" y="4" width="36" height="56" rx="5" fill="#e8f3ee" stroke="#2f7d5b" stroke-width="2.5"/><line x1="14" y1="24" x2="50" y2="24" stroke="#2f7d5b" stroke-width="2.5"/>
+<rect x="18" y="10" width="3" height="10" rx="1" fill="#2f7d5b"/><rect x="18" y="30" width="3" height="14" rx="1" fill="#2f7d5b"/><path d="M36 12 l4 4 m0 -4 l-4 4 M38 10 v8" stroke="#6aa9d8" stroke-width="1.8"/></svg></div><div class="stxt">
+<label class="sh"><input type="checkbox" data-k="d6-oats-s2"><span><b>Этап 2.</b> В холодильник</span></label>
+<ol><li>Накрой блюдцем или крышкой и поставь в холодильник.</li><li>Утром перемешай и ешь холодной. Хочется тёплой — 1 минута в микроволновке.</li></ol><p class="tip">💡 Густо — утром добавь 2–3 ст. л. молока или кефира. Жидко — в следующий раз чуть меньше молока. Хранится до 2 суток.</p></div></div></details><div class="navnext"><button data-go="d5">← День 5</button><button data-go="d7">День 7 →</button></div></section><section class="tab" id="tab-d7" hidden><h1>День 7 · воскресенье 27.12</h1><div class="eat">
+<div class="meal"><div class="mt">☀️ Завтрак дома</div><div>Ленивая овсянка</div></div>
+<div class="meal"><div class="mt">🍽 Обед</div><div>Выходной — <b>оба дома</b>: <b>плов</b>, 2 контейнера (разогреть).</div></div>
+<div class="meal"><div class="mt">🍌 Перекус днём</div><div>Варёное яйцо + 2 мандарина</div></div>
+<div class="meal"><div class="mt">🌙 Ужин дома</div><div>Плов. Разогрей контейнер (микроволновка 2–3 мин, крышку приоткрыть или на сковороде с 2 ложками воды под крышкой 5 мин). Салат: <b>морковь с чесноком</b>.</div></div></div><div class="card restday"><svg class="ic" viewBox="0 0 64 64" width="80" height="80" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#e8f3ee"/><path d="M20 33 l9 9 l16 -18" stroke="#2f7d5b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Неделя закончена!</b> Перед ужином сделай салат из моркови (рецепт во вкладке «День 3»). На следующую неделю уже есть: 2 пакетика риса, немного картошки — их можно не покупать.</div></div><div class="navnext"><button data-go="d6">← День 6</button><button data-go="shop">Покупки →</button></div></section><section class="tab" id="tab-shop" hidden><h1>Покупки и советы</h1><div>
+<h2>Что в корзине «Магнит» (Гипер)</h2>
+<div class="note">Корзина собрана: <b>около 6 030 ₽</b> за продукты из этого списка в гипермаркете «Магнит» (собрана 20.12), доставка бесплатная, привезут через 2–2,5 часа после заказа. Отмечай галочками, что пришло. Отметки сохраняются в этом браузере. <button onclick="resetShop()">Сбросить отметки</button></div>
+<div class="card shop" id="shopList">
+<h3>Мясо</h3>
+<label><input type="checkbox"><span>Филе цыплёнка-бройлера — <span class="qty">2 кг (около 8 половинок: 4 на гречку, 4 на рагу)</span></span></label>
+<label><input type="checkbox"><span>Бедро куриное для запекания — <span class="qty">1 кг, на плов</span></span></label>
+<label><input type="checkbox"><span>Фарш Классический «Индилайт» — <span class="qty">450 г, на макароны по-флотски</span></span></label>
+<h3>Молочное, яйца, сыр</h3>
+<label><input type="checkbox"><span>Яйца «Вараксино» С1 — <span class="qty">15 шт. (нужно 10)</span></span></label>
+<label><input type="checkbox"><span>Творог «Вкуснотеево» 5% — <span class="qty">2 × 180 г (завтрак дня 6)</span></span></label>
+<label><input type="checkbox"><span>Кефир «Село Зелёное» 1% — <span class="qty">930 г</span></span></label>
+<label><input type="checkbox"><span>Молоко «Домик в деревне» 2,5% — <span class="qty">1,4 л (на овсянку)</span></span></label>
+<label><input type="checkbox"><span>Сметана «Вкуснотеево» 15% — <span class="qty">2 × 300 г (часть — на соусы к гречке)</span></span></label>
+<label><input type="checkbox"><span>Сыр Landkaas Гауда, нарезка — <span class="qty">150 г (на бутерброды)</span></span></label>
+<h3>Крупы и бакалея</h3>
+<label><input type="checkbox"><span>Каша «Быстров» Ассорти без варки — <span class="qty">2 коробки по 6 пакетиков (нужно 8)</span></span></label>
+<label><input type="checkbox"><span>Гречка Увелка в пакетиках — <span class="qty">5 × 100 г (3 — курица с гречкой, 1 — твой обед в субботу)</span></span></label>
+<label><input type="checkbox"><span>Рис Увелка пропаренный в пакетиках — <span class="qty">5 × 80 г (на плов 3)</span></span></label>
+<label><input type="checkbox"><span>Макароны Makfa «Спирали» — <span class="qty">450 г</span></span></label>
+<label><input type="checkbox"><span>Томатная паста «Кухмастер» — <span class="qty">270 г</span></span></label>
+<label><input type="checkbox"><span>Хлеб «ЗОЖ» Каравай с пророщенным зерном, нарезка — <span class="qty">300 г</span></span></label>
+<h3>Овощи и фрукты</h3>
+<label><input type="checkbox"><span>Картофель — <span class="qty">2 кг</span></span></label>
+<label><input type="checkbox"><span>Морковь мытая — <span class="qty">2 × 1 кг</span></span></label>
+<label><input type="checkbox"><span>Лук репчатый — <span class="qty">1,2 кг</span></span></label>
+<label><input type="checkbox"><span>Чеснок — <span class="qty">100 г</span></span></label>
+<label><input type="checkbox"><span>Свёкла варёная — <span class="qty">2 × 500 г</span></span></label>
+<label><input type="checkbox"><span>Бананы — <span class="qty">1 кг</span></span></label>
+<label><input type="checkbox"><span>Мандарины — <span class="qty">2 кг</span></span></label>
+<label><input type="checkbox"><span>Мексиканская смесь «Мираторг» замороженная — <span class="qty">2 × 400 г</span></span></label>
+<h3>Перекусы</h3>
+<label><input type="checkbox"><span>Кальмар «Сухогруз» шинкованный — <span class="qty">2 × 70 г</span></span></label>
+<label><input type="checkbox"><span>Кальмар стружка Solonina весовой — <span class="qty">200 г</span></span></label>
+<label><input type="checkbox"><span>Сыр-косичка копчёная — <span class="qty">100 г</span></span></label>
+<label><input type="checkbox"><span>Сыр Чечил спагетти «Сырная тарелка» — <span class="qty">100 г</span></span></label>
+<label><input type="checkbox"><span>Крабовые палочки Vici — <span class="qty">220 г</span></span></label>
+<label><input type="checkbox"><span>Мясные чипсы Meat House «Pigсоны» сыровяленые — <span class="qty">2 × 50 г</span></span></label>
+<label><input type="checkbox"><span>Протеиновый батончик Sneakiq солёная карамель + малина — <span class="qty">2 × 50 г</span></span></label>
+<label><input type="checkbox"><span>Протеиновый батончик Sneakiq солёная карамель + арахис — <span class="qty">2 × 50 г</span></span></label>
+<label><input type="checkbox"><span>Злаковый батончик Kerlli с солёной карамелью — <span class="qty">2 × 50 г</span></span></label>
+<!-- старый список: <h3>Мясо и рыба</h3>
+<label><input type="checkbox"><span>Филе цыплёнка-бройлера — <span class="qty">2 кг (около 8 половинок: 4 на гречку, 4 на рагу)</span></span></label>
+<label><input type="checkbox"><span>Бедро цыплёнка-бройлера «Наша Птичка» — <span class="qty">около 1,2 кг, на плов</span></span></label>
+<label><input type="checkbox"><span>Фарш Классический «Индилайт» — <span class="qty">1 пачка 450 г, на макароны по-флотски</span></span></label>
+<h3>Молочное и яйца</h3>
+<label><input type="checkbox"><span>Яйца С1 — <span class="qty">2 упаковки по 10 шт. (нужно 12)</span></span></label>
+<label><input type="checkbox"><span>Творог «Из села Удоево» 5% — <span class="qty">1 пачка 315 г (завтрак дня 6)</span></span></label>
+
+<label><input type="checkbox"><span>Кефир «Село Зелёное» 1% — <span class="qty">1 × 930 г</span></span></label>
+<label><input type="checkbox"><span>Сыр полутвёрдый, нарезка — <span class="qty">1 пачка 150 г (8 ломтиков, на бутерброды)</span></span></label>
+<label><input type="checkbox"><span>Молоко «Домик в деревне» 2,5% — <span class="qty">1,4 л (на овсянку)</span></span></label>
+<label><input type="checkbox"><span>Сметана «Из села Удоево» 15% — <span class="qty">2 × 300 г</span></span></label>
+<h3>Крупы и бакалея</h3>
+<label><input type="checkbox"><span>Каша овсяная «Быстров» без варки — <span class="qty">2 коробки по 6 пакетиков</span></span></label>
+<label><input type="checkbox"><span>Гречка Увелка в варочных пакетиках — <span class="qty">5 × 100 г (3 — курица с гречкой, 2 — твои обеды в выходные)</span></span></label>
+<label><input type="checkbox"><span>Рис Увелка пропаренный в варочных пакетиках — <span class="qty">5 × 80 г (на неделю 3, 2 останутся)</span></span></label>
+<label><input type="checkbox"><span>Макароны Makfa «Спирали» — <span class="qty">450 г (вся пачка)</span></span></label>
+<label><input type="checkbox"><span>Томатная паста «Кухмастер» — <span class="qty">270 г</span></span></label>
+<label><input type="checkbox"><span>Хлеб зерновой «Сибирский пекарь» — <span class="qty">1 шт.</span></span></label>
+<h3>Овощи и фрукты</h3>
+<label><input type="checkbox"><span>Картофель — <span class="qty">2 кг</span></span></label>
+<label><input type="checkbox"><span>Свёкла варёная — <span class="qty">2 пачки по 500 г</span></span></label>
+<label><input type="checkbox"><span>Морковь — <span class="qty">2,1 кг</span></span></label>
+<label><input type="checkbox"><span>Лук — <span class="qty">1,4 кг</span></span></label>
+<label><input type="checkbox"><span>Чеснок — <span class="qty">100 г</span></span></label>
+<label><input type="checkbox"><span>Бананы — <span class="qty">2 кг</span></span></label>
+<label><input type="checkbox"><span>Мексиканская смесь «Мираторг» замороженная — <span class="qty">2 пачки по 400 г</span></span></label>
+<h3>Перекус под фильм</h3>
+<label><input type="checkbox"><span>Мандарины — <span class="qty">2 кг (перекус + под фильм)</span></span></label>
+<label><input type="checkbox"><span>Хлебцы Dr. Körner кукурузно-рисовые карамельные — <span class="qty">3 пачки по 90 г</span></span></label>
+<label><input type="checkbox"><span>Кальмар сушёный шинкованный — <span class="qty">4 пачки по 70 г (перекусы дней 1 и 4 + под фильм)</span></span></label>
+<label><input type="checkbox"><span>Сыр-косичка копчёный — <span class="qty">2 пачки</span></span></label>
+<label><input type="checkbox"><span>Крабовые палочки охлаждённые — <span class="qty">1 пачка 200 г</span></span></label>
+<label><input type="checkbox"><span>Куриные чипсы или вяленая куриная грудка — <span class="qty">2 пачки</span></span></label>
+--><h3>Проверь дома (в корзину не добавлено)</h3>
+<label><input type="checkbox"><span>Подсолнечное масло</span></label>
+<label><input type="checkbox"><span>Соль, сахар, чёрный перец</span></label>
+<label><input type="checkbox"><span>Лавровый лист, паприка, корица</span></label>
+<label><input type="checkbox"><span>Зира и куркума (или приправа для плова)</span></label>
+
+<label><input type="checkbox"><span>Мёд — по желанию, для овсянки</span></label>
+</div>
+</div><div>
+<h2>Советы</h2>
+<div class="card">
+<ul>
+<li><b>Готовая еда в холодильнике</b> хранится до 3 дней. Поэтому большие блюда расписаны так, чтобы съедать их за 2–3 дня.</li>
+<li><b>Разогрев без микроволновки:</b> на сковороде с 2–3 ложками воды под крышкой, 5 минут на среднем огне.</li>
+<li><b>Масло</b> отмеряй ложкой, а не лей из бутылки: 1 ст. л. — это 120 ккал.</li>
+<li><b>Если хочется сладкого</b> — банан, пара мандаринов или батончик. Протеиновый (≈ 200 ккал) сытный — можно вместо перекуса после работы. Злаковый легче (≈ 120 ккал) — к чаю. Не больше одного в день.</li>
+<li><b>Под фильм на двоих:</b> 4–5 мандаринов и горсть кальмара или сыра-косички. Пачку целиком на диван лучше не брать: отсыпь в тарелку, сколько планируешь съесть.</li>
+<li><b>Кальмар, сыр-косичка, крабовые палочки, мясные чипсы</b> — много белка и мало жира, но они солёные. Порция — горсть на человека, и после них выпей стакан воды.</li>
+<li><b>Вода:</b> 6–8 кружек в день. Часто голод — это на самом деле жажда.</li>
+</ul>
+</div>
+</div><div class="navnext"><button data-go="d7">← День 7</button><span></span></div></section></main>
+<script>
+(function(){
+ var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+ var tabs=[].slice.call(document.querySelectorAll('.tab')), btns=[].slice.call(document.querySelectorAll('.tb'));
+ var order=btns.map(function(b){return b.dataset.t});
+ function show(t){tabs.forEach(function(s){s.hidden=(s.id!=='tab-'+t)});btns.forEach(function(b){b.classList.toggle('on',b.dataset.t===t);if(b.dataset.t===t)b.scrollIntoView({inline:'center',block:'nearest'})});store.set('racion-tab',t);window.scrollTo(0,0);}
+ btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.t)})});
+ document.querySelectorAll('.navnext button').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.go)})});
+ show(store.get('racion-tab')||'how');
+ var saved={};try{saved=JSON.parse(store.get('racion-checks')||'{}')}catch(e){}
+ document.querySelectorAll('input[data-k]').forEach(function(c){
+  var k=c.dataset.k; if(saved[k]) c.checked=true; mark(c);
+  c.addEventListener('change',function(){saved[k]=c.checked;store.set('racion-checks',JSON.stringify(saved));mark(c)});
+ });
+ function mark(c){var st=c.closest('.stage'); if(st) st.classList.toggle('done',c.checked); var lb=c.closest('.shop label'); if(lb) lb.classList.toggle('done',c.checked);}
+ // shopping list checkboxes (no data-k): give keys
+ document.querySelectorAll('#shopList input:not([data-k])').forEach(function(c,i){c.dataset.k='shop'+i; if(saved[c.dataset.k]) c.checked=true; mark(c); c.addEventListener('change',function(){saved[c.dataset.k]=c.checked;store.set('racion-checks',JSON.stringify(saved));mark(c)});});
+ window.resetShop=function(){Object.keys(saved).forEach(function(k){if(k.indexOf('shop')===0)delete saved[k]});store.set('racion-checks',JSON.stringify(saved));document.querySelectorAll('#shopList input').forEach(function(c){c.checked=false;mark(c)})};
+})();
+</script>
+</body></html>
